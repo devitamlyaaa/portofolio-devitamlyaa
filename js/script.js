@@ -112,3 +112,17 @@ filters.forEach(button => button.addEventListener('click', () => {
     if (selector === '.project-list') group.previousElementSibling.toggleAttribute('hidden', empty);
   }
 }));
+
+
+document.querySelectorAll('[data-slider]').forEach((slider) => {
+  const imgs = [...slider.querySelectorAll('.work-slides img')];
+  const dots = [...slider.querySelectorAll('.work-slide-dots span')];
+  let idx = 0;
+  const go = (n) => {
+    idx = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, i) => im.classList.toggle('is-active', i === idx));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+  };
+  slider.querySelector('.prev')?.addEventListener('click', () => go(idx - 1));
+  slider.querySelector('.next')?.addEventListener('click', () => go(idx + 1));
+});

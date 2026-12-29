@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23100f0d'/%3E%3Ctext x='6' y='43' font-family='Arial' font-size='32' font-weight='bold' fill='%23e1b978'%3EDM%3C/text%3E%3C/svg%3E">
+<title>INKA AI Chatbot · Fine-Tuned GPT-2 Case Study — Devita Melya</title>
+<meta name="description" content="End-to-end AI chatbot prototype for PT Industri Kereta Api (Persero) using a fine-tuned GPT-2 model, Flask REST API, Laravel web interface, and Twilio WhatsApp integration.">
+<link rel="canonical" href="https://portofolio-devitamlyaa.netlify.app/projects/inka/">
+<meta property="og:title" content="INKA AI Chatbot · Fine-Tuned GPT-2 Case Study — Devita Melya">
+<meta property="og:description" content="End-to-end AI chatbot prototype for PT Industri Kereta Api (Persero) using a fine-tuned GPT-2 model, Flask REST API, Laravel web interface, and Twilio WhatsApp integration.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://portofolio-devitamlyaa.netlify.app/projects/inka/">
+<meta property="og:image" content="https://portofolio-devitamlyaa.netlify.app/assets/images/projects/inka/chatbot.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/script.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-id="Ke konten">Skip to content</a>
+<nav>
+  <a href="/#hero" class="nav-logo">DM</a>
+  <div class="nav-right">
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links" class="nav-links"><li><a href="/#about" data-id="Profil">About</a></li>
+      <li><a href="/#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="/#experience" data-i18n="nav_experience">Experience</a></li>
+      <li><a href="/#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="/#contact" data-i18n="nav_contact">Contact</a></li>
+      <li><a href="https://github.com/devitamlyaaa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    </ul>
+    <div class="lang-switcher" aria-label="Language selector">
+      <button type="button" class="lang-btn" id="lang-btn-id" onclick="setLanguage('id')">ID</button>
+      <span class="lang-divider">|</span>
+      <button type="button" class="lang-btn active" id="lang-btn-en" onclick="setLanguage('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<section class="intro"><a href="/#projects" data-id="← Semua proyek">← All projects</a>
+<article class="flag">
+<div class="eyebrow" data-id="Agustus – Desember 2024 · Proyek Magang · PT Industri Kereta Api (Persero)">August – December 2024 · Internship Project · PT Industri Kereta Api (Persero)</div>
+<h1>INKA AI Chatbot <em>— Fine-Tuned GPT-2</em></h1>
+<p data-id="Chatbot percakapan berbasis AI untuk PT INKA (Persero) menggunakan model bahasa GPT-2 yang di-fine-tuning pada pengetahuan perusahaan.">Developed an AI-powered conversational chatbot for PT INKA (Persero) using a fine-tuned GPT-2 language model trained on company-specific knowledge.</p>
+<p data-id="Membangun pipeline pengembangan AI end-to-end, mencakup ekstraksi dokumen perusahaan, penyusunan dataset terstruktur, fine-tuning model, pengembangan API backend, serta integrasi antarmuka web dan WhatsApp.">Implemented an end-to-end AI development pipeline, covering corporate document extraction, structured dataset preparation, model fine-tuning, backend API development, and integration with web and WhatsApp interfaces.</p>
+<div class="inka-meta-row">
+  <span><strong data-id="Kategori">Category</strong>: AI Engineering, NLP &amp; Full-Stack Development</span>
+  <span><strong data-id="Status">Status</strong>: <span data-id="Prototipe Fungsional">Functional Prototype</span></span>
+</div>
+<p class="stack">Python · GPT-2 · Hugging Face Transformers · Google Colab · Flask · Laravel · PHP · MySQL · Node.js · Twilio API · ngrok · REST API · JSON</p>
+</article></section>
+
+<div class="study">
+<aside>
+  <a href="#overview" data-id="Ringkasan">Overview</a>
+  <a href="#contributions" data-id="Kontribusi">Contributions</a>
+  <a href="#architecture" data-id="Arsitektur">Architecture</a>
+  <a href="#evidence" data-id="Dokumentasi">Documentation</a>
+  <a href="#outcome" data-id="Hasil">Outcome</a>
+</aside>
+<div>
+<section id="overview"><h2 data-id="Ringkasan proyek">Project overview</h2>
+<p data-id="Proyek ini berfokus pada pembangunan prototipe chatbot internal yang mampu menjawab pertanyaan seputar informasi perusahaan berdasarkan dokumen resmi PT Industri Kereta Api (Persero). Alih-alih hanya memanggil API AI pihak ketiga, model GPT-2 melalui proses fine-tuning secara langsung menggunakan dataset tanya-jawab yang diekstrak dari dokumen PDF perusahaan.">This project focused on building an internal chatbot prototype capable of answering questions about corporate information from official PT Industri Kereta Api (Persero) documents. Rather than relying solely on third-party AI APIs, the GPT-2 model was directly fine-tuned on a structured question-and-answer dataset extracted from corporate PDF files.</p>
+</section>
+
+<section id="contributions"><h2 data-id="Kontribusi utama">Key contributions</h2>
+<ul class="inka-list">
+  <li data-id="Mengekstrak dokumen PDF perusahaan dan mengubahnya menjadi dataset tanya-jawab (Q&amp;A) berformat JSON terstruktur.">Extracted corporate PDF documents and transformed them into structured JSON question-and-answer datasets.</li>
+  <li data-id="Mengimplementasikan MySQL untuk penyimpanan dan pengambilan dataset.">Implemented MySQL for dataset storage and retrieval.</li>
+  <li data-id="Melakukan fine-tuning model GPT-2 menggunakan Hugging Face Transformers dan Google Colab.">Fine-tuned GPT-2 using Hugging Face Transformers and Google Colab.</li>
+  <li data-id="Mengembangkan REST API berbasis Python Flask untuk inferensi model dan pembuatan respons otomatis.">Developed a Python Flask REST API for model inference and automated response generation.</li>
+  <li data-id="Membangun antarmuka chatbot berbasis web menggunakan Laravel.">Built a Laravel-based web chatbot interface.</li>
+  <li data-id="Mengintegrasikan WhatsApp melalui Twilio API, Node.js, dan webhook.">Integrated WhatsApp through Twilio API, Node.js, and webhooks.</li>
+  <li data-id="Menggunakan ngrok untuk mengekspos server Flask lokal selama pengujian integrasi eksternal.">Used ngrok to expose the local Flask server for external integration testing.</li>
+  <li data-id="Melakukan pengujian fungsional dan menyusun dokumentasi teknis.">Conducted functional testing and prepared technical documentation.</li>
+</ul>
+</section>
+
+<section id="architecture"><h2 data-id="Arsitektur sistem">System architecture</h2>
+<p data-id="Arsitektur sistem dipisahkan menjadi dua alur utama: pipeline pelatihan model (offline fine-tuning) dan pipeline inferensi aplikasi (real-time serving).">The system architecture is separated into two distinct flows: the offline model training pipeline and the real-time application inference pipeline.</p>
+
+<div class="arch-pipelines">
+  <div class="arch-box arch-box--train">
+    <div class="arch-box-label" data-id="1. Pipeline Pelatihan (Fine-Tuning)">1. Training Pipeline (Fine-Tuning)</div>
+    <ol class="arch-flow">
+      <li data-id="Dokumen PDF Perusahaan">Corporate PDF Documents</li>
+      <li data-id="Ekstraksi Data">Data Extraction</li>
+      <li data-id="Dataset JSON Q&amp;A">JSON Q&amp;A Dataset</li>
+      <li data-id="Basis Data MySQL">MySQL Database</li>
+      <li>Google Colab</li>
+      <li>GPT-2 Fine-Tuning</li>
+      <li class="arch-end" data-id="Model Terlatih">Trained Model</li>
+    </ol>
+  </div>
+
+  <div class="arch-box arch-box--infer">
+    <div class="arch-box-label" data-id="2. Arsitektur Aplikasi (Pipeline Inferensi)">2. Application Architecture (Inference Pipeline)</div>
+    <ol class="arch-flow">
+      <li data-id="Model GPT-2 Ter-fine-tuning">Fine-Tuned GPT-2 Model</li>
+      <li>Flask REST API</li>
+      <li class="arch-branch">
+        <span data-id="Antarmuka Web Laravel">Laravel Web Interface</span>
+        <span class="arch-sep">/</span>
+        <span>Twilio &amp; Node.js</span>
+      </li>
+      <li class="arch-end">WhatsApp</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section id="evidence"><h2 data-id="Hasil pengujian &amp; dokumentasi">Testing &amp; documentation</h2>
+<figure class="inka-figure">
+  <div class="work-frame-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <button type="button" class="inka-shot-btn" id="inka-open-lightbox" aria-label="Expand screenshot">
+    <img src="/assets/images/projects/inka/chatbot.png" alt="WhatsApp Integration — GPT-2 Model Inference Demo" loading="eager" decoding="async">
+  </button>
+  <figcaption class="gallery-meta">
+    <div class="gallery-caption">
+      <strong data-id="Integrasi WhatsApp — Demo Inferensi Model GPT-2">WhatsApp Integration — GPT-2 Model Inference Demo</strong>
+    </div>
+    <button type="button" class="gallery-fullscreen-btn" id="inka-fs-btn" data-id="Lihat Layar Penuh">View Fullscreen</button>
+  </figcaption>
+</figure>
+</section>
+
+<section id="outcome"><h2 data-id="Hasil proyek">Project outcome</h2>
+<p data-id="Berhasil menghasilkan prototipe chatbot AI fungsional yang mengintegrasikan model bahasa hasil fine-tuning dengan kanal komunikasi web dan WhatsApp, sekaligus menunjukkan pengalaman praktis dalam kustomisasi model AI, rekayasa data, pengembangan backend, dan integrasi lintas platform.">Delivered a functional AI chatbot prototype integrating a fine-tuned language model with web and WhatsApp communication channels, demonstrating practical experience in AI model customization, data engineering, backend development, and cross-platform integration.</p>
+<a href="/#contact" data-id="Hubungi saya ↗">Get in touch ↗</a>
+</section>
+</div></div>
+</main>
+
+<dialog id="inka-lightbox" aria-label="Screenshot preview">
+  <div class="controls">
+    <button type="button" id="inka-zoom" aria-pressed="false">Zoom</button>
+    <button type="button" id="inka-close" data-id="Tutup">Close</button>
+  </div>
+  <div class="stage"><img src="/assets/images/projects/inka/chatbot.png" alt="WhatsApp Integration — GPT-2 Model Inference Demo"></div>
+  <p data-id="Integrasi WhatsApp — Demo Inferensi Model GPT-2">WhatsApp Integration — GPT-2 Model Inference Demo</p>
+</dialog>
+
+<footer>© 2026 Devita Melya Sari <a href="#top" data-i18n="footer_back">Back to top ↑</a></footer>
+<script>
+(() => {
+  const dlg = document.getElementById('inka-lightbox');
+  const img = dlg?.querySelector('img');
+  const zoomBtn = document.getElementById('inka-zoom');
+  const open = () => { img?.classList.remove('zoom'); zoomBtn?.setAttribute('aria-pressed', 'false'); dlg?.showModal(); };
+  document.getElementById('inka-open-lightbox')?.addEventListener('click', open);
+  document.getElementById('inka-fs-btn')?.addEventListener('click', open);
+  document.getElementById('inka-close')?.addEventListener('click', () => dlg?.close());
+  if (zoomBtn && img) {
+    zoomBtn.onclick = img.onclick = () => zoomBtn.setAttribute('aria-pressed', String(img.classList.toggle('zoom')));
+  }
+})();
+</script>
+</body></html>

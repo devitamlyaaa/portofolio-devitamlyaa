@@ -2,9 +2,10 @@
 const fs = require('node:fs');
 const origin = new URL(process.env.SITE_URL || process.env.URL || 'https://portofolio-devitamlyaa.netlify.app').origin;
 const out = 'dist/';
-const pages = ['', 'projects/kencana/'];
+const pages = ['', 'projects/kencana/', 'projects/inka/'];
 fs.mkdirSync(out + pages[1], {recursive:true});
-for (const file of ['css/style.css','js/script.js','js/gallery.js','js/contributions.js','kencana-contributions.json','assets/images/foto_1.jpg','assets/images/projects/uhs/overview.webp','assets/files/Devita-Melya-Sari-Resume.pdf']) {
+fs.mkdirSync(out + pages[2], {recursive:true});
+for (const file of ['css/style.css','js/script.js','js/gallery.js','js/contributions.js','kencana-contributions.json','assets/images/foto_1.jpg','assets/images/projects/uhs/overview.webp','assets/images/projects/arsip-qr/search.png','assets/images/projects/arsip-qr/admin.png','assets/images/projects/inka/chatbot.png','assets/files/Devita-Melya-Sari-Resume.pdf']) {
   fs.cpSync(file,out+file);
 }
 for(const path of pages){

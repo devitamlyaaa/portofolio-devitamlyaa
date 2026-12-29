@@ -73,7 +73,6 @@ function renderGallery(group, assets) {
     frame.className = 'gallery-frame';
 
     const image = new Image();
-    image.loading = 'lazy';
     image.decoding = 'async';
     image.dataset.altEn = item.alt || item.title;
     image.dataset.altId = item.altId || item.id;

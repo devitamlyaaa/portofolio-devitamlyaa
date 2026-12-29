@@ -57,7 +57,7 @@
     "careers/overview": {
       "title": "Recruitment & careers",
       "id": "Rekrutmen dan karier",
-      "approved": false
+      "approved": true
     },
     "careers/workflow": {
       "title": "Recruitment & careers · Workflow",

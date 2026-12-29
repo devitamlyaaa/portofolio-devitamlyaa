@@ -1040,7 +1040,8 @@ nav{background:rgba(12,10,8,0.9);backdrop-filter:blur(12px);-webkit-backdrop-fil
 .work-frame-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--rule);background:rgba(255,255,255,0.03);flex-shrink:0}
 .work-frame-bar span{width:8px;height:8px;border-radius:50%;background:rgba(200,169,110,0.35)}
 .work-frame img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.work--text{padding:1.5rem;border:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--ink-mid);border-radius:6px;justify-content:space-between}
+.featured{align-items:start}
+.work--text{padding:1.5rem;border:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--ink-mid);border-radius:6px;justify-content:flex-start}
 .work--text .work-meta{margin-top:0}
 
 /* Case Study Gallery Refinements */
@@ -1069,4 +1070,53 @@ dialog .stage{overflow:auto;-webkit-overflow-scrolling:touch}
   section,.intro,.study{padding-left:1.125rem;padding-right:1.125rem}
   .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;gap:.5rem;padding-bottom:.35rem}
   .filters button{flex:0 0 auto;white-space:nowrap}
+}
+
+
+/* Featured Project Slider */
+.work-slider{position:relative}
+.work-slides{position:relative;flex:1;min-height:0;width:100%;height:100%;overflow:hidden}
+.work-slides img{display:none;width:100%;height:100%;object-fit:cover;object-position:top center}
+.work-slides img.is-active{display:block}
+.work-slide-btn{position:absolute;top:56%;transform:translateY(-50%);width:30px;height:30px;padding:0;border-radius:50%;border:1px solid var(--rule);background:rgba(12,10,8,0.75);color:var(--cream);display:grid;place-items:center;cursor:pointer;z-index:2}
+.work-slide-btn:hover{border-color:var(--accent);color:var(--accent)}
+.work-slide-btn.prev{left:.6rem}
+.work-slide-btn.next{right:.6rem}
+.work-slide-dots{position:absolute;bottom:.55rem;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:2;padding:4px 8px;border-radius:999px;background:rgba(12,10,8,0.6)}
+.work-slide-dots span{width:6px;height:6px;border-radius:50%;background:rgba(242,239,233,0.35)}
+.work-slide-dots span.is-active{background:var(--accent)}
+
+
+/* Mini UI Mockup for Pelita Air Chatbot */
+.work-mockup .mockup-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:.65rem;padding:1.1rem;background:radial-gradient(circle at top right,rgba(200,169,110,0.12),transparent 65%)}
+.mockup-msg{max-width:86%;padding:.6rem .85rem;border-radius:6px;font:400 .78rem/1.45 var(--font-sans)}
+.mockup-msg.user{align-self:flex-end;background:rgba(200,169,110,0.16);border:1px solid var(--rule);color:var(--cream)}
+.mockup-msg.bot{align-self:flex-start;background:var(--ink);border:1px solid var(--rule);color:var(--muted);display:flex;flex-direction:column;gap:.2rem}
+.mockup-msg.bot strong{font:600 .68rem/1.2 var(--font-mono);color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+
+
+/* INKA Case Study */
+.inka-meta-row{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:.75rem 0;font:400 .85rem/1.5 var(--font-mono);color:var(--muted)}
+.inka-meta-row strong{color:var(--cream);font-weight:600}
+.inka-list{display:flex;flex-direction:column;gap:.65rem;padding-left:1.2rem;margin:1rem 0}
+.inka-list li{color:var(--cream);line-height:1.65}
+.arch-pipelines{display:flex;flex-direction:column;gap:1.25rem;margin:1.25rem 0}
+.arch-box{border:1px solid var(--rule);border-radius:6px;padding:1.15rem;background:var(--ink-mid)}
+.arch-box--train{border-left:3px solid var(--accent)}
+.arch-box--infer{border-left:3px solid var(--cream)}
+.arch-box-label{font:600 .78rem/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:.85rem}
+.arch-box--infer .arch-box-label{color:var(--cream)}
+.arch-flow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0;padding:0}
+.arch-flow li{padding:.45rem .75rem;border:1px solid var(--rule);border-radius:4px;background:var(--ink);font:400 .8rem/1.35 var(--font-mono);color:var(--cream)}
+.arch-flow li:not(:last-child)::after{content:'→';margin-left:.6rem;color:var(--accent)}
+.arch-flow li.arch-branch{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem}
+.arch-flow li.arch-branch .arch-sep{color:var(--accent)}
+.arch-flow li.arch-end{border-color:var(--accent);color:var(--accent)}
+.inka-figure{margin:1.25rem 0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--ink-mid)}
+.inka-shot-btn{display:block;width:100%;padding:0;border:0;background:var(--ink);cursor:zoom-in}
+.inka-shot-btn img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:auto;object-fit:initial}
+@media(max-width:600px){
+  .arch-flow{flex-direction:column;align-items:stretch}
+  .arch-flow li{text-align:center}
+  .arch-flow li:not(:last-child)::after{content:'↓';display:block;margin:.35rem 0 0}
 }
