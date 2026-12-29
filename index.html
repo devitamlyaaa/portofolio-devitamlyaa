@@ -1,1433 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Devita Melya — Junior Web Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23100f0d'/%3E%3Ctext x='6' y='43' font-family='Arial' font-size='32' font-weight='bold' fill='%23e1b978'%3EDM%3C/text%3E%3C/svg%3E">
+<title>Devita Melya Sari — Full-Stack Software Engineer</title>
+<meta name="description" content="Devita Melya Sari builds web applications, AI integrations and IoT systems. Explore her projects, experience and technical skills.">
+<link rel="canonical" href="https://portofolio-devitamlyaa.netlify.app/">
+<meta property="og:title" content="Devita Melya Sari — Full-Stack Software Engineer">
+<meta property="og:description" content="Devita Melya Sari builds web applications, AI integrations and IoT systems. Explore her projects, experience and technical skills.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://portofolio-devitamlyaa.netlify.app/">
+<meta property="og:image" content="https://portofolio-devitamlyaa.netlify.app/assets/images/foto_1.jpg">
+<meta property="og:image:alt" content="Devita Melya Sari">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-  :root {
-    --cream: #F2EFE9;
-    --off-white: #FAF8F4;
-    --ink: #0C0A08;
-    --ink-mid: #1A1713;
-    --accent: #C8A96E;
-    --accent-dark: #A0844A;
-    --muted: #8E867B;
-    --rule: rgba(200,169,110,0.22);
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'JetBrains Mono', 'DM Mono', monospace;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--ink);
-    color: var(--cream);
-    font-family: var(--font-sans);
-    font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
-  }
-
-  .cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease;
-    transform: translate(-50%, -50%);
-  }
-  .cursor-ring {
-    position: fixed;
-    top: 0; left: 0;
-    width: 40px; height: 40px;
-    border: 1px solid rgba(200,169,110,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.3s ease;
-  }
-  body:hover .cursor-ring { opacity: 1; }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    padding: 1.5rem 4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    mix-blend-mode: normal;
-  }
-  nav::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 4rem; right: 4rem;
-    height: 1px;
-    background: var(--rule);
-  }
-  .nav-logo {
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--cream);
-    text-decoration: none;
-  }
-  .nav-links {
-    display: flex;
-    gap: 2.5rem;
-    list-style: none;
-  }
-  .nav-links a {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-  .nav-links a:hover { color: var(--accent); }
-
-  #hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-img-col {
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-img-col img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    filter: sepia(20%) contrast(1.05);
-    transform: scale(1.05);
-    animation: imgReveal 1.8s cubic-bezier(0.77,0,0.175,1) forwards;
-  }
-  @keyframes imgReveal {
-    from { transform: scale(1.15); clip-path: inset(0 100% 0 0); }
-    to   { transform: scale(1.05); clip-path: inset(0 0% 0 0); }
-  }
-
-  .hero-img-label {
-    position: absolute;
-    bottom: 3rem;
-    left: 1.5rem;
-    writing-mode: vertical-lr;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(240,235,224,0.5);
-  }
-
-  .hero-img-col::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to right, transparent 70%, var(--ink));
-  }
-
-  .hero-text-col {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 3.2rem 4.5rem 1.5rem 4.5rem;
-    position: relative;
-    z-index: 2;
-  }
-
-  .hero-index {
-    position: absolute;
-    top: 7rem;
-    right: 5rem;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-  }
-
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.75rem;
-    opacity: 0;
-    animation: up 0.8s 0.3s forwards;
-  }
-
-  h1.hero-name {
-    font-family: var(--font-sans);
-    font-size: clamp(2.3rem, 4.2vw, 3.8rem);
-    font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    color: var(--cream);
-    margin-bottom: 0.45rem;
-    opacity: 0;
-    animation: up 0.9s 0.5s forwards;
-  }
-  h1.hero-name em {
-    font-style: normal;
-    font-weight: 800;
-    color: var(--accent);
-  }
-
-  .hero-title-line {
-    display: flex;
-    align-items: center;
-    gap: 1.2rem;
-    margin: 0.85rem 0 1.25rem;
-    opacity: 0;
-    animation: up 0.8s 0.7s forwards;
-  }
-  .hero-title-line::before {
-    content: '';
-    display: block;
-    width: 2.5rem;
-    height: 1px;
-    background: var(--accent);
-  }
-  .hero-title-text {
-    font-size: 0.82rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    text-transform: uppercase;
-  }
-
-  .hero-desc {
-    font-size: 0.95rem;
-    line-height: 1.68;
-    color: rgba(240,235,224,0.68);
-    max-width: 33rem;
-    margin-bottom: 1.65rem;
-    opacity: 0;
-    animation: up 0.8s 0.9s forwards;
-  }
-
-  .hero-cta-group {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    opacity: 0;
-    animation: up 0.8s 1.1s forwards;
-  }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.85rem 2rem;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%; height: 100%;
-    background: var(--ink);
-    transform: translateY(101%);
-    transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
-  }
-  .btn-primary:hover { color: var(--accent); }
-  .btn-primary:hover::after { transform: translateY(0); }
-  .btn-primary span { position: relative; z-index: 1; }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.85rem 2rem;
-    border: 1px solid rgba(200,169,110,0.4);
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 3rem;
-    right: 5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-    opacity: 0;
-    animation: up 0.8s 1.5s forwards;
-  }
-  .scroll-hint span {
-    writing-mode: vertical-lr;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .scroll-line {
-    width: 1px;
-    height: 4rem;
-    background: var(--rule);
-    position: relative;
-    overflow: hidden;
-  }
-  .scroll-line::after {
-    content: '';
-    position: absolute;
-    top: -100%;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--accent);
-    animation: scrollAnim 1.8s ease-in-out 2s infinite;
-  }
-  @keyframes scrollAnim {
-    from { top: -100%; }
-    to   { top: 100%; }
-  }
-
-  @keyframes up {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .marquee-strip {
-    background: var(--accent);
-    padding: 0.85rem 0;
-    overflow: hidden;
-    display: flex;
-  }
-  .marquee-track {
-    display: flex;
-    gap: 0;
-    animation: marquee 18s linear infinite;
-    white-space: nowrap;
-  }
-  .marquee-track span {
-    display: inline-flex;
-    align-items: center;
-    gap: 1.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink);
-    padding: 0 2rem;
-  }
-  .marquee-track .dot {
-    width: 4px; height: 4px;
-    border-radius: 50%;
-    background: var(--ink-mid);
-    display: inline-block;
-    opacity: 0.5;
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-
-  #skills {
-    padding: 7rem 4rem;
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 4rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-  }
-  .section-label::before {
-    content: attr(data-num);
-    color: var(--muted);
-    font-size: 0.6rem;
-  }
-  .skills-header h2 {
-    font-family: var(--font-sans);
-    font-size: clamp(2.5rem, 4.5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--cream);
-    margin-bottom: 2rem;
-  }
-  .skills-header h2 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .skills-header p {
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: var(--muted);
-    max-width: 22rem;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--rule);
-  }
-  .skill-card {
-    background: var(--ink);
-    padding: 2rem 2rem 2rem;
-    position: relative;
-    transition: background 0.3s ease;
-  }
-  .skill-card:hover { background: var(--ink-mid); }
-  .skill-tag {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-    opacity: 0.7;
-  }
-  .skill-card h3 {
-    font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--cream);
-    margin-bottom: 0.75rem;
-  }
-  .skill-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .skill-pill {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    color: var(--muted);
-    border: 1px solid rgba(122,114,104,0.3);
-    padding: 0.3rem 0.75rem;
-    transition: all 0.2s;
-  }
-  .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
-
-  #projects {
-    padding: 7rem 4rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .projects-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 4rem;
-  }
-  .projects-head h2 {
-    font-family: var(--font-sans);
-    font-size: clamp(2.5rem, 4.5vw, 4rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-    color: var(--cream);
-  }
-  .projects-head h2 em {
-    font-style: normal;
-    font-weight: 800;
-    color: var(--accent);
-  }
-
-  .project-list { display: flex; flex-direction: column; }
-  .project-item {
-    display: grid;
-    grid-template-columns: 3.5rem 1.1fr 1.3fr 11rem;
-    align-items: center;
-    padding: 2rem 0;
-    border-top: 1px solid var(--rule);
-    text-decoration: none;
-    transition: all 0.3s;
-    position: relative;
-    gap: 2rem;
-  }
-  .project-item:last-child { border-bottom: 1px solid var(--rule); }
-  .project-item:hover { padding-left: 1rem; }
-  .project-item:hover .project-num { color: var(--accent); }
-  .project-num {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--muted);
-    transition: color 0.3s;
-  }
-  .project-name {
-    font-family: var(--font-sans);
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--cream);
-    transition: color 0.3s;
-  }
-  .project-item:hover .project-name { color: var(--accent); }
-  .project-desc {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-    justify-content: flex-end;
-  }
-  .ptag {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    border: 1px solid var(--rule);
-    padding: 0.25rem 0.6rem;
-  }
-
-  #experience {
-    padding: 7rem 4rem;
-    border-bottom: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 6rem;
-  }
-  .experience-list { display: flex; flex-direction: column; gap: 0; }
-  .exp-item {
-    padding: 2rem 0;
-    border-top: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    position: relative;
-  }
-  .exp-item:last-child { border-bottom: 1px solid var(--rule); }
-  .exp-period {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
-    margin-bottom: 0.75rem;
-  }
-  .exp-role {
-    font-family: var(--font-sans);
-    font-size: 1.15rem;
-    font-weight: 400;
-    color: var(--cream);
-    margin-bottom: 0.4rem;
-  }
-  .exp-company {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: var(--accent);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .exp-details {
-    font-size: 0.85rem;
-    color: var(--muted);
-    line-height: 1.75;
-  }
-  .exp-badge {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: 1px solid rgba(200,169,110,0.3);
-    color: var(--accent);
-    padding: 0.2rem 0.6rem;
-    margin-bottom: 1rem;
-  }
-
-  #contact {
-    padding: 8rem 4rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-  }
-  .contact-big {
-    font-family: var(--font-sans);
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1.1;
-    color: var(--cream);
-  }
-  .contact-big em {
-    font-style: normal;
-    font-weight: 800;
-    color: var(--accent);
-  }
-  .contact-sub {
-    margin-top: 1.5rem;
-    font-size: 0.9rem;
-    line-height: 1.8;
-    color: var(--muted);
-  }
-  .contact-links {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .contact-link-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.5rem 0;
-    border-top: 1px solid var(--rule);
-    text-decoration: none;
-    color: var(--cream);
-    transition: all 0.3s;
-  }
-  .contact-link-item:last-child { border-bottom: 1px solid var(--rule); }
-  .contact-link-item:hover { padding-left: 0.75rem; }
-  .cli-label {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 0.3rem;
-  }
-  .cli-value {
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    color: var(--cream);
-    transition: color 0.3s;
-  }
-  .contact-link-item:hover .cli-value { color: var(--accent); }
-  .cli-arrow {
-    font-size: 1.2rem;
-    color: var(--muted);
-    transition: transform 0.3s, color 0.3s;
-  }
-  .contact-link-item:hover .cli-arrow { transform: translateX(4px) translateY(-4px); color: var(--accent); }
-
-  footer {
-    padding: 2rem 4rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--rule);
-  }
-  .footer-copy {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-  }
-  .footer-back {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    transition: color 0.3s;
-  }
-  .footer-back:hover { color: var(--accent); }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.22s; }
-  .reveal-delay-3 { transition-delay: 0.34s; }
-
-  /* Desktop Short-Screen Responsive: ensures full hero fits on initial load */
-  @media (min-width: 769px) and (max-height: 750px) {
-    .hero-text-col {
-      padding: 2.6rem 4rem 1.2rem 4rem;
-    }
-    .hero-eyebrow {
-      margin-bottom: 0.5rem;
-    }
-    h1.hero-name {
-      font-size: clamp(2rem, 3.8vw, 3.2rem);
-      margin-bottom: 0.3rem;
-    }
-    .hero-title-line {
-      margin: 0.65rem 0 1rem;
-    }
-    .hero-desc {
-      font-size: 0.88rem;
-      line-height: 1.58;
-      margin-bottom: 1.25rem;
-    }
-    .hero-cta-group .btn-primary,
-    .hero-cta-group .btn-ghost {
-      padding: 0.72rem 1.5rem;
-      font-size: 0.68rem;
-    }
-  }
-
-  /* Mobile & Tablet Styles */
-  @media (max-width: 768px) {
-    body {
-      cursor: auto;
-    }
-    .cursor, .cursor-ring {
-      display: none !important;
-    }
-
-    nav {
-      padding: 1rem 1.25rem;
-    }
-    nav::after {
-      left: 1.25rem;
-      right: 1.25rem;
-    }
-    .nav-links {
-      display: none;
-    }
-    .nav-right {
-      gap: 0;
-    }
-    .lang-switcher {
-      padding: 0.2rem 0.5rem;
-      font-size: 0.65rem;
-    }
-
-    #hero {
-      grid-template-columns: 1fr;
-      min-height: auto;
-      height: auto;
-      overflow: visible;
-      padding-top: 3.8rem;
-    }
-    .hero-img-col {
-      height: 72vw;
-      min-height: 250px;
-      max-height: 360px;
-      width: 100%;
-    }
-    .hero-img-col img {
-      object-position: center 18%;
-      transform: none;
-      animation: none;
-    }
-    .hero-img-col::after {
-      background: linear-gradient(to bottom, transparent 35%, rgba(12, 10, 8, 0.55) 70%, var(--ink) 100%);
-    }
-    .hero-img-label {
-      display: none;
-    }
-
-    .hero-text-col {
-      padding: 1.25rem 1.25rem 3.5rem 1.25rem;
-      justify-content: flex-start;
-    }
-    .hero-eyebrow {
-      font-size: 0.65rem;
-      letter-spacing: 0.16em;
-      margin-bottom: 0.5rem;
-    }
-    h1.hero-name {
-      font-size: clamp(2rem, 8.5vw, 2.75rem);
-      line-height: 1.1;
-      margin-bottom: 0.35rem;
-    }
-    .hero-title-line {
-      margin: 0.75rem 0 1.2rem;
-      gap: 0.75rem;
-    }
-    .hero-title-line::before {
-      width: 1.8rem;
-    }
-    .hero-title-text {
-      font-size: 0.72rem;
-      letter-spacing: 0.06em;
-    }
-    .hero-desc {
-      font-size: 0.88rem;
-      line-height: 1.65;
-      max-width: 100%;
-      margin-bottom: 1.5rem;
-      color: rgba(240, 235, 224, 0.72);
-    }
-    .hero-cta-group {
-      flex-direction: column;
-      width: 100%;
-      gap: 0.75rem;
-    }
-    .hero-cta-group .btn-primary,
-    .hero-cta-group .btn-ghost {
-      width: 100%;
-      justify-content: center;
-      text-align: center;
-      padding: 0.85rem 1.25rem;
-      font-size: 0.72rem;
-    }
-    .scroll-hint {
-      display: none;
-    }
-
-    #skills { grid-template-columns: 1fr; padding: 3.5rem 1.25rem; }
-    .skills-grid { grid-template-columns: 1fr; }
-    #projects { padding: 3.5rem 1.25rem; }
-    .project-item {
-      display: grid;
-      grid-template-columns: 2.2rem 1fr;
-      grid-template-areas:
-        "num name"
-        ".   desc"
-        ".   tags";
-      row-gap: 0.45rem;
-      column-gap: 0.85rem;
-      align-items: start;
-      padding: 1.5rem 0;
-    }
-    .project-item:hover {
-      padding-left: 0.4rem;
-    }
-    .project-num {
-      grid-area: num;
-      font-size: 0.72rem;
-      padding-top: 0.2rem;
-    }
-    .project-name {
-      grid-area: name;
-      font-size: 1.15rem;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--cream);
-    }
-    .project-desc {
-      grid-area: desc;
-      display: block !important;
-      font-size: 0.82rem;
-      line-height: 1.6;
-      color: rgba(240, 235, 224, 0.7);
-      margin-top: 0.15rem;
-    }
-    .project-tags {
-      grid-area: tags;
-      display: flex !important;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      justify-content: flex-start;
-      margin-top: 0.35rem;
-    }
-    .ptag {
-      font-size: 0.58rem;
-      padding: 0.2rem 0.5rem;
-    }
-    #experience { grid-template-columns: 1fr; padding: 3.5rem 1.25rem; gap: 2rem; }
-    .exp-item { grid-template-columns: 1fr; }
-    #contact { grid-template-columns: 1fr; padding: 3.5rem 1.25rem; gap: 2rem; }
-    footer { padding: 1.5rem 1.25rem; flex-direction: column; gap: 1rem; }
-  }
-
-  @media (max-width: 480px) {
-    .nav-logo { font-size: 1.05rem; }
-    h1.hero-name { font-size: 2.15rem; }
-    .hero-img-col { height: 78vw; max-height: 320px; }
-    .hero-text-col { padding: 1rem 1rem 3rem 1rem; }
-    #skills, #projects, #experience, #contact { padding: 3rem 1rem; }
-    .project-item {
-      grid-template-columns: 1.85rem 1fr;
-      column-gap: 0.65rem;
-      row-gap: 0.4rem;
-      padding: 1.35rem 0;
-    }
-    .project-name {
-      font-size: 1.05rem;
-    }
-    .project-desc {
-      font-size: 0.78rem;
-      line-height: 1.55;
-    }
-  }
-
-  /* Experience & Action Buttons */
-  .exp-cs-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.15rem;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
-    border: 1px solid var(--accent);
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-  .exp-cs-btn:hover {
-    background: var(--cream);
-    border-color: var(--cream);
-    color: var(--ink);
-  }
-  .exp-site-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1.15rem;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-  .exp-site-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Featured Project Item */
-  .project-item-featured {
-    background: linear-gradient(90deg, rgba(200,169,110,0.08) 0%, rgba(200,169,110,0.01) 100%);
-    border-left: 3px solid var(--accent);
-    padding-left: 1.25rem !important;
-    cursor: pointer;
-  }
-  .project-item-featured:hover {
-    background: linear-gradient(90deg, rgba(200,169,110,0.14) 0%, rgba(200,169,110,0.03) 100%);
-    padding-left: 1.75rem !important;
-  }
-  .project-flagship-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(200,169,110,0.45);
-    background: rgba(200,169,110,0.1);
-    padding: 0.2rem 0.6rem;
-    margin-bottom: 0.5rem;
-    width: fit-content;
-  }
-  .ptag-gold {
-    border-color: var(--accent) !important;
-    color: var(--accent) !important;
-    background: rgba(200,169,110,0.08);
-  }
-  .project-action-row {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-top: 0.65rem;
-  }
-  .project-cs-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: transparent;
-    border: none;
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px dashed var(--accent);
-    padding: 0 0 2px 0;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .project-item-featured:hover .project-cs-action-btn {
-    border-bottom-style: solid;
-    gap: 0.6rem;
-  }
-  .project-live-link {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .project-live-link:hover {
-    color: var(--accent);
-  }
-
-  /* Case Study Modal Styles */
-  .cs-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 7, 5, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    z-index: 9000;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 2.5rem 1.5rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-    overflow-y: auto;
-  }
-  .cs-modal-backdrop.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .cs-modal-window {
-    background: #110F0C;
-    border: 1px solid rgba(200,169,110,0.35);
-    width: 100%;
-    max-width: 1100px;
-    position: relative;
-    box-shadow: 0 35px 100px rgba(0,0,0,0.95), 0 0 60px rgba(200,169,110,0.08);
-    transform: translateY(24px) scale(0.98);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    margin: auto;
-    color: var(--cream);
-  }
-  .cs-modal-backdrop.active .cs-modal-window {
-    transform: translateY(0) scale(1);
-  }
-  .cs-modal-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(17, 15, 12, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-    padding: 1.1rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cs-topbar-tag {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .cs-topbar-tag .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ADE80;
-    box-shadow: 0 0 8px #4ADE80;
-    display: inline-block;
-  }
-  .cs-modal-close {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .cs-modal-close:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .cs-modal-body {
-    padding: 3rem 2.5rem 4rem;
-  }
-  .cs-hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  .cs-modal-title {
-    font-family: var(--font-sans);
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.12;
-    color: var(--off-white);
-    margin-bottom: 1rem;
-  }
-  .cs-modal-title em {
-    font-style: normal;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .cs-modal-lead {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: rgba(240,235,224,0.75);
-    max-width: 52rem;
-    margin-bottom: 2rem;
-  }
-  .cs-meta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 3rem;
-  }
-  .cs-meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-  .cs-meta-k {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .cs-meta-v {
-    font-size: 0.82rem;
-    color: var(--cream);
-    font-weight: 400;
-  }
-  .cs-metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--rule);
-    margin-bottom: 3.5rem;
-    border: 1px solid var(--rule);
-  }
-  .cs-metric-box {
-    background: #110F0C;
-    padding: 1.5rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .cs-metric-num {
-    font-family: var(--font-sans);
-    font-size: 1.9rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .cs-metric-label {
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .cs-metric-sub {
-    font-size: 0.75rem;
-    color: rgba(240,235,224,0.6);
-    line-height: 1.45;
-  }
-  .cs-nav-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 2.5rem;
-    position: sticky;
-    top: 4.2rem;
-    z-index: 15;
-    background: rgba(17, 15, 12, 0.94);
-    backdrop-filter: blur(8px);
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .cs-tab-btn {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 0.8rem;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .cs-tab-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .cs-tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .cs-section-heading {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 3.5rem 0 1.75rem;
-  }
-  .cs-section-heading h3 {
-    font-family: var(--font-sans);
-    font-size: 1.65rem;
-    font-weight: 400;
-    color: var(--off-white);
-  }
-  .cs-section-heading::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-  .cs-tech-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 3.5rem;
-    border: 1px solid var(--rule);
-  }
-  .cs-tech-table th {
-    background: rgba(200,169,110,0.08);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-align: left;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .cs-tech-table td {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.82rem;
-    line-height: 1.6;
-    color: rgba(240,235,224,0.8);
-    vertical-align: top;
-  }
-  .cs-tech-table tr:hover td {
-    background: rgba(200,169,110,0.03);
-  }
-  .cs-tech-badge {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    color: var(--cream);
-    font-weight: 500;
-  }
-  .cs-module-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid var(--rule);
-    padding: 2.25rem;
-    margin-bottom: 2rem;
-    position: relative;
-    transition: border-color 0.3s;
-  }
-  .cs-module-card:hover {
-    border-color: rgba(200,169,110,0.5);
-  }
-  .cs-module-card.flagship {
-    background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, rgba(255,255,255,0.01) 100%);
-    border-color: rgba(200,169,110,0.5);
-  }
-  .cs-module-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.25rem;
-    flex-wrap: wrap;
-  }
-  .cs-module-num {
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.4rem;
-  }
-  .cs-module-title {
-    font-family: var(--font-sans);
-    font-size: 1.45rem;
-    font-weight: 400;
-    color: var(--off-white);
-  }
-  .cs-module-pill {
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(200,169,110,0.4);
-    background: rgba(200,169,110,0.06);
-    padding: 0.25rem 0.65rem;
-  }
-  .cs-module-intro {
-    font-size: 0.88rem;
-    line-height: 1.75;
-    color: rgba(240,235,224,0.75);
-    margin-bottom: 1.5rem;
-  }
-  .cs-subfeatures {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-  }
-  .cs-subfeat-item {
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(200,169,110,0.15);
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .cs-subfeat-title {
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--cream);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .cs-subfeat-title::before {
-    content: '◆';
-    color: var(--accent);
-    font-size: 0.6rem;
-  }
-  .cs-subfeat-desc {
-    font-size: 0.78rem;
-    line-height: 1.65;
-    color: rgba(240,235,224,0.65);
-  }
-  .cs-modal-footer {
-    border-top: 1px solid var(--rule);
-    padding-top: 2.5rem;
-    margin-top: 3.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .cs-modal-backdrop { padding: 0.75rem 0.5rem; }
-    .cs-modal-topbar { padding: 0.8rem 1.2rem; }
-    .cs-modal-body { padding: 1.8rem 1.2rem; }
-    .cs-metrics-grid { grid-template-columns: 1fr 1fr; }
-    .cs-subfeatures { grid-template-columns: 1fr; }
-    .cs-tech-table th, .cs-tech-table td { padding: 0.75rem 0.6rem; font-size: 0.75rem; }
-    .cs-modal-footer { flex-direction: column; align-items: flex-start; }
-    .project-item-featured { padding-left: 0.75rem !important; }
-  }
-
-
-  /* Dual-Language Switcher */
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 2.5rem;
-  }
-  .lang-switcher {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    background: rgba(200, 169, 110, 0.08);
-    border: 1px solid var(--rule);
-    padding: 0.25rem 0.55rem;
-    border-radius: 999px;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-  }
-  .lang-btn {
-    background: transparent;
-    border: none;
-    color: var(--muted);
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 0.1rem 0.35rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-  }
-  .lang-btn:hover {
-    color: var(--cream);
-  }
-  .lang-btn.active {
-    color: var(--ink);
-    background: var(--accent);
-    font-weight: 700;
-  }
-  .lang-divider {
-    color: rgba(200, 169, 110, 0.35);
-    font-size: 0.65rem;
-    user-select: none;
-  }
-  @media (max-width: 768px) {
-    .nav-right { gap: 0; }
-  }
-
-</style>
+<link rel="stylesheet" href="/css/style.css">
+<script defer src="/js/script.js"></script>
 </head>
-<body>
-
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursor-ring"></div>
-
+<body id="top">
+<a class="skip" href="#main" data-id="Ke konten">Skip to content</a>
 <nav>
-  <a href="#hero" class="nav-logo">DM</a>
+  <a href="/#hero" class="nav-logo">DM</a>
   <div class="nav-right">
-    <ul class="nav-links">
-      <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
-      <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
-      <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
-      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-      <li><a href="https://github.com/devitamlyaaa" target="_blank">GitHub</a></li>
+    <button id="menu" aria-expanded="false" aria-controls="links">Menu</button><ul id="links" class="nav-links"><li><a href="/#about" data-id="Profil">About</a></li>
+      <li><a href="/#skills" data-i18n="nav_skills">Skills</a></li>
+      <li><a href="/#experience" data-i18n="nav_experience">Experience</a></li>
+      <li><a href="/#projects" data-i18n="nav_projects">Projects</a></li>
+      <li><a href="/#contact" data-i18n="nav_contact">Contact</a></li>
+      <li><a href="https://github.com/devitamlyaaa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
     </ul>
     <div class="lang-switcher" aria-label="Language selector">
       <button type="button" class="lang-btn" id="lang-btn-id" onclick="setLanguage('id')">ID</button>
@@ -1437,36 +39,22 @@
   </div>
 </nav>
 
+
+<main id="main">
 <section id="hero">
-  <div class="hero-img-col">
-    <img src="assets/images/foto_1.jpg" alt="Devita Melya">
-<span class="hero-img-label" data-i18n="hero_img_label">Junior Software Developer — 2026</span>  </div>
-
-  <div class="hero-text-col">
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Open to opportunities</p>
-    <h1 class="hero-name">Devita<br><em>Melya</em></h1>
-
-    <div class="hero-title-line">
-      <span class="hero-title-text" data-i18n="hero_title_text">Junior Software Developer · Full Stack</span>
-    </div>
-
-    <p class="hero-desc" data-i18n="hero_desc">Information Technology graduate from Universitas Brawijaya with hands-on experience engineering enterprise platforms and scalable back-office systems. Currently developing the all-in-one Enterprise CMS & Operational Back-Office System at PT Kencana Maju Bersama, previously completed MagangHub Batch 2 at CEBES Indonesia, delivering robust full-stack applications with Vue 3, TypeScript, Laravel, FastAPI, and PostgreSQL.</p>
-
-    <div class="hero-cta-group">
-      <button type="button" onclick="openCaseStudyModal(event)" class="btn-primary" style="cursor: pointer; border: none;">
-        <span data-i18n="hero_cta_cs">Featured Case Study</span>
-        <span>↗</span>
-      </button>
-      <a href="#projects" class="btn-ghost" data-i18n="hero_cta_projects">View All Projects</a>
-    </div>
-
-    <div class="scroll-hint">
-      <div class="scroll-line"></div>
-      <span data-i18n="scroll_hint">Scroll</span>
-    </div>
-  </div>
+<div class="hero-img-col"><img src="/assets/images/foto_1.jpg" alt="Devita Melya Sari" fetchpriority="high"><span class="hero-img-label">Full-Stack Software Engineer · 2026</span></div>
+<div class="hero-text-col">
+<p class="hero-eyebrow" data-id="Terbuka untuk peluang karier">Open to opportunities</p>
+<h1 class="hero-name">Devita<br><em>Melya Sari</em></h1>
+<div class="hero-title-line"><span class="hero-title-text">Full-Stack Software Engineer</span></div>
+<p class="hero-desc" data-id="Menciptakan pengalaman digital yang bermakna melalui desain yang matang, rekayasa yang andal, dan pemecahan masalah yang praktis.">Building meaningful digital experiences through thoughtful design, reliable engineering, and practical problem-solving.</p>
+<p class="hero-desc" data-id="Berpengalaman mengembangkan aplikasi web, sistem cerdas, dan solusi perangkat lunak terintegrasi — dari konsep hingga deployment.">Experienced in developing web applications, intelligent systems, and integrated software solutions — from concept to deployment.</p>
+<div class="hero-cta-group">
+<a class="btn-primary" href="#projects" data-id="Lihat Karya">Explore My Work</a>
+<a class="btn-ghost" href="/assets/files/Devita-Melya-Sari-Resume.pdf" download data-id="Unduh CV">Download Resume</a>
+<a href="#contact" data-id="Hubungi Saya">Get in Touch</a>
+</div><div class="scroll-hint" aria-hidden="true"><div class="scroll-line"></div><span>Scroll</span></div></div>
 </section>
-
 <div class="marquee-strip" aria-hidden="true">
   <div class="marquee-track">
 
@@ -1491,192 +79,71 @@
   </div>
 </div>
 
-<section id="skills">
-
-<div class="skills-header reveal">
-
-<p class="section-label" data-num="01" data-i18n="skills_label">Technical Expertise</p>
-
-<h2 data-i18n-html="skills_h2">Technologies<br>I <em>work</em><br>with</h2>
-
-<p data-i18n="skills_lead">Experienced in enterprise web development, full-stack systems, and modern application architecture through internships and industry projects.</p>
-
+<section id="about" class="split">
+<div><span class="eyebrow" data-id="01 / Profil">01 / Profile</span><h2 data-id="Tentang saya">About me</h2></div>
+<div>
+<p data-id="Saya Devita, seorang Full-Stack Software Engineer dengan latar belakang Teknologi Informasi. Saya senang membangun solusi digital yang praktis, andal, dan berpusat pada pengguna.">I'm Devita, a Full-Stack Software Engineer with a background in Information Technology and a passion for building practical, reliable, and user-centered digital solutions.</p>
+<p data-id="Pengalaman saya mencakup pengembangan frontend dan backend, aplikasi perusahaan, integrasi AI, pengelolaan basis data, serta sistem IoT. Melalui berbagai program magang dan proyek mandiri, saya bekerja sama dengan tim pengembang dan juga menangani seluruh siklus pengembangan perangkat lunak secara mandiri.">My experience spans frontend and backend development, enterprise applications, AI integration, database management, and IoT systems. Through various professional internships and independent projects, I've worked both collaboratively within development teams and independently across the complete software development lifecycle.</p>
+<p data-id="Saya senang memahami cara kerja sesuatu, memecahkan masalah kompleks, dan mewujudkan ide menjadi perangkat lunak yang berfungsi. Saya mengutamakan arsitektur yang rapi, terus belajar, dan membangun teknologi yang memberi manfaat nyata.">I enjoy understanding how things work, solving complex problems, and transforming ideas into functional software. I value clean architecture, continuous learning, and building technology that makes a meaningful difference.</p>
+<h3 data-id="Pendidikan dan sertifikasi">Education &amp; certification</h3>
+<p>Politeknik Elektronika Negeri Surabaya · <span data-id="D4 Teknik Informatika · 2026–sekarang">D4 Informatics Engineering · 2026–present</span></p>
+<p>Universitas Brawijaya · <span data-id="D3 Teknologi Informasi">Associate Degree in Information Technology</span> · 2022–2025</p>
+<p>SMK Telkom Malang · <span data-id="Teknik Komputer dan Jaringan">Computer and Network Engineering</span> · 2019–2022</p>
+<p>BNSP · Junior Web Developer · 2024<br>Microsoft Office Desktop Application Certification · 2024</p>
+</div></section>
+<section id="projects"><span class="eyebrow" data-id="02 / Karya pilihan">02 / Selected work</span>
+<h2 id="work-heading" data-id="Proyek unggulan">Featured Projects</h2>
+<div class="filters" role="group" aria-labelledby="work-heading">
+<button type="button" data-filter="all" data-id="Semua proyek" aria-pressed="true">All Projects</button>
+<button type="button" data-filter="enterprise" data-id="Aplikasi perusahaan" aria-pressed="false">Enterprise Software</button>
+<button type="button" data-filter="full" data-id="Full-Stack" aria-pressed="false">Full-Stack</button>
+<button type="button" data-filter="front" data-id="Frontend" aria-pressed="false">Frontend</button>
+<button type="button" data-filter="ai" data-id="AI dan sistem cerdas" aria-pressed="false">AI &amp; Intelligent Systems</button>
+<button type="button" data-filter="iot" data-id="IoT" aria-pressed="false">IoT</button>
+<button type="button" data-filter="tools" data-id="Alat dan utilitas" aria-pressed="false">Tools &amp; Utilities</button>
 </div>
-
-<div class="skills-grid reveal reveal-delay-1">
-
-<div class="skill-card">
-<p class="skill-tag">Frontend</p>
-
-<h3>Web Interface</h3>
-
-<div class="skill-items">
-<span class="skill-pill">Vue 3</span>
-<span class="skill-pill">TypeScript</span>
-<span class="skill-pill">PrimeVue</span>
-<span class="skill-pill">Pinia</span>
-<span class="skill-pill">Tailwind CSS</span>
-<span class="skill-pill">Leaflet.js</span>
-<span class="skill-pill">Nuxt 3</span>
-<span class="skill-pill">JavaScript (ES6+)</span>
-<span class="skill-pill">HTML5 / CSS3</span>
-<span class="skill-pill">Bootstrap</span>
+<div class="featured">
+<article class="work" data-tags="enterprise full">
+  <svg class="cover" viewBox="0 0 380 195" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M42 127 164 43 294 127M42 140 164 56 294 140M66 123v39h204v-39M97 102h135M116 102v60m34-60v60m34-60v60m34-60v60M66 123l50 39 34-60 34 60 34-60 52 60"/><path d="m164 43 56-18 123 87-49 15m49-15v14l-49 14m27-8v16l-51 14m-84-104 55-18m-34 32 55-18m-34 33 55-18m-34 33 55-18m-34 33 55-18"/></svg>
+  <div class="work-meta"><span data-id="Aplikasi perusahaan">Enterprise software</span><time>2026</time></div>
+  <h3>Kencana <span>— Enterprise Web &amp; Digital Operations Platform</span></h3>
+  <p class="work-role">Sole Full-Stack Engineer &amp; System Architect</p>
+  <p data-id="Saya membangun ulang situs perusahaan dan mengintegrasikan publikasi produk, rekrutmen, CRM, serta alur pemasaran.">I rebuilt the corporate site and connected product publishing, recruitment, CRM and marketing workflows.</p>
+  <p class="work-stack">Nuxt · Vue · Next.js · Laravel · FastAPI · PostgreSQL</p>
+  <div class="work-links"><a href="/projects/kencana/" data-id="Baca studi kasus">View Case Study</a><a href="https://kencanaindonesia.co.id/" data-id="Situs ↗">Live site ↗</a></div>
+</article>
+<article class="work" data-tags="enterprise full">
+  <svg class="cover" viewBox="0 0 380 195" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M34 156h316M65 156V96h38v60m-27-47h16m-16 14h16m-16 14h16 M121 156V61l42-28v123m-32-84 22-15m-22 32 22-15m-22 32 22-15m-22 32 22-15 M182 156V86h40v70m-31-60v49m11-49v49m10-49v49 M240 156Q275 107 247 39Q310 80 285 156M250 156Q285 104 247 39 M304 156v-45h22v45M96 168h192M128 177h128"/><circle cx="210" cy="45" r="16"/></svg>
+  <div class="work-meta"><span data-id="Web komersial">Commercial web</span><time>2025–2026</time></div>
+  <h3>Urban Services Qatar <span>— Commercial Web &amp; Admin Platform</span></h3>
+  <p class="work-role" data-id="Full-Stack Developer · Tim CEBES">Full-Stack Developer · CEBES team</p>
+  <p data-id="Bersama tim CEBES, saya mengembangkan halaman pelanggan dan fitur admin serta mengintegrasikan API .NET dengan PostgreSQL.">I built customer-facing pages and admin features with the CEBES team, integrating .NET APIs with PostgreSQL.</p>
+  <p class="work-stack">Vue.js · Tailwind CSS · .NET · C# · PostgreSQL</p>
+  <div class="work-links"><a href="https://urbanservices-qa.com/" data-id="Lihat proyek ↗">View Project ↗</a></div>
+</article>
+<article class="work" data-tags="enterprise ai full">
+  <svg class="cover" viewBox="0 0 380 195" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M51 146h281M64 158h250M90 146l-21 28m203-28 21 28M96 135V78q0-35 31-35h55q33 0 33 35v57H96Zm0 0 16 11h86l17-11M111 65h88v40h-88Zm44 0v40m-18-52h36M240 37h70v48h-39l-19 16V85h-12Z M252 53h46m-46 15h29M215 115h83l21 20H215"/><circle cx="121" cy="120" r="6"/><circle cx="190" cy="120" r="6"/></svg>
+  <div class="work-meta"><span data-id="AI dan aplikasi internal">AI &amp; internal applications</span><time>2024</time></div>
+  <h3>PT INKA <span>— AI Chatbot &amp; Internal Web Application</span></h3>
+  <p class="work-role">Full Stack Developer Intern</p>
+  <p data-id="Saya membangun aplikasi web internal dan chatbot berbasis GPT-2 untuk menjawab pertanyaan karyawan.">I built an internal web application and a GPT-2 chatbot to answer employee questions.</p>
+  <p class="work-stack">GPT-2 · Natural Language Processing</p>
+  <div class="work-links"><details><summary data-id="Lihat proyek">View Project</summary><p data-id="Saya berkoordinasi dengan tim lintas divisi untuk menyempurnakan fitur, melakukan deployment, dan memperbaiki masalah setelah rilis. Aplikasi ini digunakan secara internal.">I worked with colleagues across departments to refine features, deploy the application and resolve issues after release. The application is for internal use.</p></details></div>
+</article>
+<article class="work" data-tags="full tools">
+  <svg class="cover" viewBox="0 0 380 195" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M80 155V45h73l19 19h97v29M80 155l22-71h128m-150 71h103M118 75V29h99l26 26v9M217 29v26h26M195 104V87h18m87 17V87h-18m-87 62v17h18m87-17v17h-18M214 104h19v19h-19Zm43 0h19v19h-19Zm-43 29h19v19h-19Zm43 0v10h10v9m9-20v8m-31-36v28m0 9v12"/></svg>
+  <div class="work-meta"><span data-id="Manajemen dokumen">Document management</span><time>2026</time></div>
+  <h3>QR Ruang Arsip <span>— Document Archive System</span></h3>
+  <p class="work-role" data-id="Pengembangan Full-Stack">Full-Stack Development</p>
+  <p data-id="Sistem arsip berbasis ponsel untuk memindai kode QR, melacak peminjaman dokumen, dan memantau sirkulasi.">A mobile-first archive system for scanning QR codes, tracking document loans and monitoring circulation.</p>
+  <p class="work-stack">Laravel 12 · Vue 3 · Inertia.js · Tailwind CSS · MySQL</p>
+  <div class="work-links"><a href="https://github.com/devitamlyaaa/QR-RuangArsip" data-id="Lihat proyek di GitHub ↗">View Project on GitHub ↗</a></div>
+</article>
 </div>
-</div>
-
-<div class="skill-card">
-
-<p class="skill-tag">Backend</p>
-
-<h3>Application Development</h3>
-
-<div class="skill-items">
-<span class="skill-pill">Laravel 10/11</span>
-<span class="skill-pill">FastAPI</span>
-<span class="skill-pill">Python</span>
-<span class="skill-pill">Laravel Sanctum</span>
-<span class="skill-pill">.NET</span>
-<span class="skill-pill">C#</span>
-<span class="skill-pill">PHP</span>
-<span class="skill-pill">RESTful API</span>
-<span class="skill-pill">Entity Framework</span>
-</div>
-
-</div>
-
-<div class="skill-card">
-
-<p class="skill-tag">Database</p>
-
-<h3>Data Engineering</h3>
-
-<div class="skill-items">
-<span class="skill-pill">PostgreSQL</span>
-<span class="skill-pill">MySQL</span>
-<span class="skill-pill">SQL Design</span>
-<span class="skill-pill">Query Optimization</span>
-</div>
-
-</div>
-
-<div class="skill-card">
-
-<p class="skill-tag">Tools</p>
-
-<h3>Development Workflow</h3>
-
-<div class="skill-items">
-<span class="skill-pill">Docker & Compose</span>
-<span class="skill-pill">Git & GitHub</span>
-<span class="skill-pill">Chart.js</span>
-<span class="skill-pill">SheetJS (XLSX)</span>
-<span class="skill-pill">Swagger</span>
-<span class="skill-pill">Postman</span>
-<span class="skill-pill">VS Code</span>
-<span class="skill-pill">Visual Studio</span>
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<section id="experience">
-  <div class="reveal">
-    <p class="section-label" data-num="02" data-i18n="exp_label">Career Path</p>
-    <h2 style="font-family: var(--font-sans); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; letter-spacing: -0.03em; color: var(--cream); line-height: 1.15; margin-top: 1.5rem;">
-      <span data-i18n-html="exp_h2">Professional<br><em>Experience</em></span>
-    </h2>
-    <p style="margin-top: 1.5rem; font-size: 0.9rem; line-height: 1.8; color: var(--muted); max-width: 22rem;">
-      <span data-i18n="exp_lead">Proven track record engineering enterprise back-office platforms, custom CMS ecosystems, and microservices across manufacturing, state-owned enterprise (BUMN), and commercial sectors.</span>
-    </p>
-  </div>
-
-  <div class="experience-list reveal reveal-delay-1">
-    <div class="exp-item">
-      <div>
-        <p class="exp-period" data-i18n="exp1_period">Sep 2026 — Present</p>
-        <h3 class="exp-role" data-i18n="exp1_role">Full Stack Developer</h3>
-        <p class="exp-company">PT Kencana Maju Bersama · Surabaya</p>
-      </div>
-      <div>
-        <span class="exp-badge" data-i18n="exp1_badge">Flagship Enterprise CMS & Back-Office</span>
-        <p class="exp-details">
-          <span data-i18n-html="exp1_desc1">Architected and developed the all-in-one enterprise back-office system and CMS for Indonesia's premier SNI light steel manufacturer. Modernized the legacy WordPress infrastructure into a custom high-performance architecture using Vue 3 (&lt;script setup&gt;, Composition API), TypeScript, PrimeVue, Pinia, Laravel 11 REST API, and Python FastAPI.</span>
-        </p>
-        <p class="exp-details" style="margin-top: 0.8rem;">
-          <span data-i18n="exp1_desc2">Delivered 8 core operational modules including an In-House Yoast-style SEO & AI engine with real-time Indonesian NLP analysis (15+ parameters), HR Applicant Tracking System (ATS), CRM Baja Ringan estimation telemarketing leads, Leaflet.js GIS branch network, in-browser canvas image studio, and dual-layer RBAC.</span>
-        </p>
-        <div style="margin-top: 1.3rem; display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap;">
-          <button type="button" onclick="openCaseStudyModal(event)" class="exp-cs-btn">
-            <span data-i18n="exp1_btn_cs">Read Case Study</span>
-            <span>↗</span>
-          </button>
-          <a href="https://kencanaindonesia.co.id/" target="_blank" rel="noopener noreferrer" class="exp-site-link">
-            <span data-i18n="exp1_btn_site">Visit Live Site</span>
-            <span>↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div>
-        <p class="exp-period" data-i18n="exp2_period">Nov 2025 — May 2026</p>
-        <h3 class="exp-role" data-i18n="exp2_role">Junior Software Developer Intern</h3>
-        <p class="exp-company">CEBES Indonesia · Surabaya</p>
-      </div>
-      <div>
-        <span class="exp-badge">MagangHub Batch 2</span>
-        <p class="exp-details">
-          <span data-i18n="exp2_desc">Developed enterprise web applications using Vue.js, .NET, C#, and PostgreSQL in real-world project environments. Implemented new features and resolved application bugs within Agile development sprints, optimized PostgreSQL queries to improve data access and application performance, and collaborated with cross-functional teams on feature enhancements.</span>
-        </p>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div>
-        <p class="exp-period" data-i18n="exp3_period">Sep 2025 — Oct 2025</p>
-        <h3 class="exp-role" data-i18n="exp3_role">Front-End Developer Trainee</h3>
-        <p class="exp-company">Belajar Bekerja by Luarsekolah · South Jakarta</p>
-      </div>
-      <div>
-        <span class="exp-badge" data-i18n="exp3_badge">Training & Certification</span>
-        <p class="exp-details">
-          <span data-i18n="exp3_desc">Developed IT service website using HTML, CSS, and JavaScript. Designed responsive UI/UX, increasing user interaction by up to 20%, optimized page load speeds by up to 35%, and ensured cross-device compatibility. Awarded BNSP Junior Web Developer national certification.</span>
-        </p>
-      </div>
-    </div>
-
-    <div class="exp-item">
-      <div>
-        <p class="exp-period" data-i18n="exp4_period">Aug 2024 — Dec 2024</p>
-        <h3 class="exp-role" data-i18n="exp4_role">Full Stack Developer Intern</h3>
-        <p class="exp-company">PT Industri Kereta Api (Persero) · Madiun</p>
-      </div>
-      <div>
-        <span class="exp-badge" data-i18n="exp4_badge">BUMN Internship</span>
-        <p class="exp-details">
-          Engineered responsive enterprise internal web applications serving 50+ employees for Indonesia's state-owned rolling stock manufacturer. Developed a GPT-2-based chatbot automating approximately 70% of employee inquiries, performed deployment, and reduced post-release bugs by up to 30%.
-        </p>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<section id="projects">
-  <div class="projects-head reveal">
-    <div>
-      <p class="section-label" data-num="03" data-i18n="projects_label">Selected Work</p>
-      <h2 data-i18n-html="projects_h2">Projects I've<br><em>built</em></h2>
-    </div>
-  </div>
-
+<h3 data-id="Proyek lainnya">More projects</h3>
 <div class="project-list reveal reveal-delay-1">
 
-  <a href="https://projectpbi.netlify.app/" target="_blank" class="project-item">
+  <a href="https://projectpbi.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="front">
     <span class="project-num">01</span>
 
     <span class="project-name">
@@ -1694,7 +161,7 @@
     </div>
   </a>
 
-  <a href="https://drive.google.com/file/d/1S-uwd3FejkG2hC0uMKCLmMZL8TeYtgoz/view" target="_blank" class="project-item">
+  <a href="https://drive.google.com/file/d/1S-uwd3FejkG2hC0uMKCLmMZL8TeYtgoz/view" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="full tools">
     <span class="project-num">02</span>
 
     <span class="project-name">
@@ -1712,7 +179,7 @@
     </div>
   </a>
 
-  <a href="https://drive.google.com/file/d/1gfvXorSL-wZFCpRoYZOgc2CNtcSEaYkc/view" target="_blank" class="project-item">
+  <a href="https://drive.google.com/file/d/1gfvXorSL-wZFCpRoYZOgc2CNtcSEaYkc/view" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="tools full">
     <span class="project-num">03</span>
 
     <span class="project-name">
@@ -1731,7 +198,7 @@
     </div>
   </a>
 
-  <a href="https://drive.google.com/file/d/110j5bYWhqwqsm6wqGour65zbhYUZYGK0/view" target="_blank" class="project-item">
+  <a href="https://drive.google.com/file/d/110j5bYWhqwqsm6wqGour65zbhYUZYGK0/view" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="iot">
     <span class="project-num">04</span>
 
     <span class="project-name">
@@ -1749,7 +216,7 @@
     </div>
   </a>
 
-  <a href="https://drive.google.com/file/d/1nYnF1NoncglhqxiE0YSWCAfbIS2xx2-v/view" target="_blank" class="project-item">
+  <a href="https://drive.google.com/file/d/1nYnF1NoncglhqxiE0YSWCAfbIS2xx2-v/view" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="iot full">
     <span class="project-num">05</span>
 
     <span class="project-name">
@@ -1767,7 +234,7 @@
     </div>
   </a>
 
-  <a href="https://student-helperr.netlify.app/" target="_blank" class="project-item">
+  <a href="https://student-helperr.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="front">
     <span class="project-num">06</span>
 
     <span class="project-name">
@@ -1785,7 +252,7 @@
     </div>
   </a>
 
-  <a href="https://feelingbeauty.netlify.app/" target="_blank" class="project-item">
+  <a href="https://feelingbeauty.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="front">
     <span class="project-num">07</span>
 
     <span class="project-name">
@@ -1802,7 +269,7 @@
       <span class="ptag">JavaScript</span>
     </div>
   </a>
-  <a href="https://keyboard-transform.netlify.app/" target="_blank" class="project-item">
+  <a href="https://keyboard-transform.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="tools front">
     <span class="project-num">08</span>
 
     <span class="project-name">
@@ -1820,7 +287,7 @@
     </div>
   </a>
 
-  <a href="https://devore-admin-dashboard.netlify.app/" target="_blank" class="project-item">
+  <a href="https://devore-admin-dashboard.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-item" data-tags="front">
     <span class="project-num">09</span>
 
     <span class="project-name">
@@ -1839,93 +306,86 @@
     </div>
   </a>
 
-  <a href="https://kencanaindonesia.co.id/" target="_blank" class="project-item">
-    <span class="project-num">10</span>
 
-    <span class="project-name">
-      Kencana Indonesia — Full Website System
-    </span>
 
-    <span class="project-desc" data-i18n="proj10_desc">
-      Enterprise platform rebuild from WordPress into a custom-coded ecosystem: Nuxt 3 public catalog, Vue 3 + PrimeVue CMS, Laravel REST API & PostgreSQL, and FastAPI SEO engine with 16 modules. Containerized with Docker.
-    </span>
-
-    <div class="project-tags">
-      <span class="ptag">Nuxt 3</span>
-      <span class="ptag">Vue 3</span>
-      <span class="ptag">Tailwind</span>
-      <span class="ptag">Laravel</span>
-      <span class="ptag">FastAPI</span>
-      <span class="ptag">PostgreSQL</span>
-      <span class="ptag">Docker</span>
-    </div>
-  </a>
-
-  <a href="https://github.com/devitamlyaaa/QR-RuangArsip" target="_blank" class="project-item">
-    <span class="project-num">11</span>
-
-    <span class="project-name">
-      QR Ruang Arsip — Document Archive System
-    </span>
-
-    <span class="project-desc" data-i18n="proj11_desc">
-      QR Code-based physical document archiving platform featuring mobile-first scanning, loan tracking, concurrency control, and real-time administrative monitoring.
-    </span>
-
-    <div class="project-tags">
-      <span class="ptag">Laravel 12</span>
-      <span class="ptag">Vue 3</span>
-      <span class="ptag">Inertia.js</span>
-      <span class="ptag">Tailwind</span>
-      <span class="ptag">MySQL</span>
-    </div>
-  </a>
-
-  <a href="https://urbanservices-qa.com/" target="_blank" class="project-item">
-    <span class="project-num">12</span>
-
-    <span class="project-name">
-      Urban Services Qatar — Commercial Web & Admin Platform
-    </span>
-
-    <span class="project-desc" data-i18n="proj12_desc">
-      Commercial services platform for a Qatar-based client, developed during internship at CEBES Indonesia. Contributed as full-stack developer building user interfaces and admin management features, integrating .NET APIs with PostgreSQL, and resolving sprint tasks via GitHub.
-    </span>
-
-    <div class="project-tags">
-      <span class="ptag">.NET</span>
-      <span class="ptag">Vue.js</span>
-      <span class="ptag">Tailwind CSS</span>
-      <span class="ptag">PostgreSQL</span>
-      <span class="ptag">GitHub</span>
-    </div>
-  </a>
-
-</div>
-</section>
-
-<section id="contact">
+  </div></section>
+<section id="experience" class="split">
+<div><span class="eyebrow" data-id="03 / Karier">03 / Career</span><h2 data-id="Pengalaman kerja">Professional Experience</h2></div>
+<div class="experience-list">
+<article class="exp-item">
+  <div>
+    <p class="exp-period" data-id="Sep – Des 2026">Sep – Dec 2026</p>
+    <h3 class="exp-role">IT Support Intern</h3>
+    <p class="exp-company">PT Kencana Maju Bersama · Surabaya, Indonesia</p>
+  </div>
+  <div>
+    <span class="exp-badge" data-id="Magang · Selesai">Internship · Completed</span>
+    <p data-id="Merancang dan membangun platform web perusahaan secara mandiri.">Independently designed and built an enterprise web platform.</p>
+    <p data-id="Merancang arsitektur sistem, basis data, dan REST API. Mengintegrasikan layanan eksternal dan mengotomatiskan deployment melalui CI/CD.">Designed the system architecture, database and REST APIs. Integrated external services and automated deployment with CI/CD.</p>
+    <div class="work-stack">Vue · Nuxt · Laravel · FastAPI · PostgreSQL · Docker</div>
+  </div>
+</article>
+<article class="exp-item">
+  <div>
+    <p class="exp-period" data-id="Nov 2025 – Mei 2026">Nov 2025 – May 2026</p>
+    <h3 class="exp-role">Junior Software Developer Intern</h3>
+    <p class="exp-company">CEBES Indonesia · Surabaya, Indonesia</p>
+  </div>
+  <div>
+    <span class="exp-badge" data-id="Magang · MagangHub Batch 2">Internship · MagangHub Batch 2</span>
+    <p data-id="Mengembangkan aplikasi perusahaan dalam tim lintas fungsi.">Developed enterprise applications in a cross-functional team.</p>
+    <p data-id="Berkontribusi pada pembaruan UHS dan MPM, mengoptimalkan kueri PostgreSQL, dan memperbaiki bug selama sprint.">Contributed to the UHS and MPM revamps, optimized PostgreSQL queries and resolved bugs during development sprints.</p>
+    <div class="work-stack">Vue.js · .NET · C# · PostgreSQL</div>
+  </div>
+</article>
+<article class="exp-item">
+  <div>
+    <p class="exp-period" data-id="Sep – Okt 2025">Sep – Oct 2025</p>
+    <h3 class="exp-role">Front-End Developer Trainee</h3>
+    <p class="exp-company" data-id="Belajar Bekerja by Luarsekolah · Jakarta Selatan, Indonesia">Belajar Bekerja by Luarsekolah · South Jakarta, Indonesia</p>
+  </div>
+  <div>
+    <span class="exp-badge" data-id="Program pelatihan">Training program</span>
+    <p data-id="Membangun situs responsif untuk layanan TI.">Built a responsive website for IT services.</p>
+    <p data-id="Menerapkan desain UI/UX pada tampilan ponsel dan desktop, menguji kompatibilitas perangkat, dan mengoptimalkan pemuatan halaman.">Translated UI/UX designs into layouts for mobile and desktop, checked cross-device compatibility and optimized page loading.</p>
+    <div class="work-stack">HTML · CSS · JavaScript</div>
+  </div>
+</article>
+<article class="exp-item">
+  <div>
+    <p class="exp-period" data-id="Agu – Des 2024">Aug – Dec 2024</p>
+    <h3 class="exp-role">Full Stack Developer Intern</h3>
+    <p class="exp-company">PT Industri Kereta Api (Persero) · Madiun, Indonesia</p>
+  </div>
+  <div>
+    <span class="exp-badge" data-id="Magang · BUMN">Internship · State-owned enterprise</span>
+    <p data-id="Mengembangkan aplikasi web internal dan asisten AI untuk karyawan.">Developed internal web tools and an AI assistant for employees.</p>
+    <p data-id="Mengintegrasikan GPT-2 untuk menjawab pertanyaan karyawan, bekerja sama dengan berbagai divisi, serta menangani deployment dan perbaikan setelah rilis.">Integrated GPT-2 for employee inquiries, worked with teams across departments and handled deployment and post-release fixes.</p>
+    <div class="work-stack">GPT-2 · Natural Language Processing</div>
+  </div>
+</article>
+</div></section>
+<section id="skills"><div class="skills-header"><span class="eyebrow" data-id="04 / Peralatan">04 / Toolkit</span><h2 data-id="Keahlian teknis">Technical Skills</h2></div><div class="skills-grid">
+<div class="skill-card"><h3 data-id="Pengembangan Frontend">Frontend Development</h3><div class="skill-items"><span class="skill-pill">HTML</span><span class="skill-pill">CSS</span><span class="skill-pill">JavaScript</span><span class="skill-pill">TypeScript</span><span class="skill-pill">Vue.js</span><span class="skill-pill">Nuxt</span><span class="skill-pill">Next.js</span><span class="skill-pill">Tailwind CSS</span><span class="skill-pill">Bootstrap</span><span class="skill-pill">PrimeVue</span><span class="skill-pill">Pinia</span><span class="skill-pill">Leaflet.js</span><span class="skill-pill">Chart.js</span></div></div>
+<div class="skill-card"><h3 data-id="Pengembangan Backend">Backend Development</h3><div class="skill-items"><span class="skill-pill">PHP</span><span class="skill-pill">Laravel</span><span class="skill-pill">Sanctum</span><span class="skill-pill">Python</span><span class="skill-pill">FastAPI</span><span class="skill-pill">REST API</span><span class="skill-pill">.NET</span><span class="skill-pill">C#</span></div></div>
+<div class="skill-card"><h3 data-id="Basis data & ORM">Database & ORM</h3><div class="skill-items"><span class="skill-pill">PostgreSQL</span><span class="skill-pill">MySQL</span><span class="skill-pill">Prisma</span><span class="skill-pill">Entity Framework</span><span class="skill-pill">SQL</span><span class="skill-pill">Database Design</span><span class="skill-pill">Query Optimization</span></div></div>
+<div class="skill-card"><h3 data-id="DevOps & Peralatan">DevOps & Tools</h3><div class="skill-items"><span class="skill-pill">Git</span><span class="skill-pill">GitHub</span><span class="skill-pill">Docker</span><span class="skill-pill">Docker Compose</span><span class="skill-pill">GitHub Actions</span><span class="skill-pill">CI/CD</span><span class="skill-pill">Netlify</span><span class="skill-pill">Swagger / OpenAPI</span><span class="skill-pill">Postman</span><span class="skill-pill">SheetJS</span><span class="skill-pill">VS Code</span><span class="skill-pill">Visual Studio</span></div></div>
+<div class="skill-card"><h3 data-id="AI dan IoT">AI &amp; IoT</h3><div class="skill-items"><span class="skill-pill">Python</span><span class="skill-pill">GPT-2</span><span class="skill-pill">Natural Language Processing</span><span class="skill-pill">ESP32</span><span class="skill-pill">Arduino</span><span class="skill-pill">IoT Development</span><span class="skill-pill">Sensor Integration</span><span class="skill-pill">DHT22</span></div></div>
+<div class="skill-card"><h3 data-id="Rekayasa perangkat lunak">Software Engineering</h3><div class="skill-items"><span class="skill-pill">System Architecture</span><span class="skill-pill">API Integration</span><span class="skill-pill">Microservices</span><span class="skill-pill">Role-Based Access Control</span><span class="skill-pill">Business Process Mapping</span><span class="skill-pill">Software Testing</span><span class="skill-pill">Technical Documentation</span><span class="skill-pill">Troubleshooting</span></div></div></div></section>
+<section id="contact" class="split">
 
 <div class="reveal">
 
-<p class="section-label" data-num="04" data-i18n="contact_label">Get In Touch</p>
+<p class="section-label" data-num="05" data-i18n="contact_label">Get In Touch</p>
 
-<h2 class="contact-big">
-Let's build<br>
-something<br>
-<em>together</em>
-</h2>
-
-<p class="contact-sub">
-<span data-i18n="contact_lead">Open to full-time opportunities and collaborative projects in software engineering, web development, and enterprise applications.</span>
-</p>
-
+<h2 class="contact-big"><span data-id="Mari ciptakan sesuatu yang">Let's build something</span> <em data-id="bermakna.">meaningful.</em></h2>
+<p class="contact-sub" data-id="Terbuka untuk posisi penuh waktu dan kolaborasi proyek di bidang rekayasa perangkat lunak, pengembangan web, dan solusi berbasis teknologi.">Open to full-time opportunities and collaborative projects in software engineering, web development, and technology-driven solutions.</p>
 <div style="margin-top:2.5rem">
 
 <a href="mailto:devitamelyas@gmail.com"
 class="btn-primary">
 
-<span>Send Email</span>
+<span data-id="Kirim Email">Send Email</span>
 
 <span>→</span>
 
@@ -1959,7 +419,7 @@ devitamelyas@gmail.com
 </a>
 
 <a href="https://github.com/devitamlyaaa"
-target="_blank"
+target="_blank" rel="noopener noreferrer"
 class="contact-link-item">
 
 <div>
@@ -1981,7 +441,7 @@ github.com/devitamlyaaa
 </a>
 
 <a href="https://www.linkedin.com/in/devita-melya-b009aa3ab/"
-target="_blank"
+target="_blank" rel="noopener noreferrer"
 class="contact-link-item">
 
 <div>
@@ -2002,7 +462,7 @@ linkedin.com/in/devita-melya
 
 </a>
 
-<a href="assets/files/Resume - Devita Melya Sari.pdf" download="Resume - Devita Melya Sari.pdf" target="_blank" class="contact-link-item">
+<a href="assets/files/Devita-Melya-Sari-Resume.pdf" download="Devita-Melya-Sari-Resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-link-item">
 
 <div>
 
@@ -2020,832 +480,6 @@ linkedin.com/in/devita-melya
 </div>
 
 </section>
-
-
-<!-- CASE STUDY MODAL: KENCANA ENTERPRISE CMS -->
-<div id="case-study-modal" class="cs-modal-backdrop" onclick="handleBackdropClick(event)">
-  <div class="cs-modal-window" onclick="event.stopPropagation()">
-
-    <!-- Top Bar -->
-    <div class="cs-modal-topbar">
-      <div class="cs-topbar-tag">
-        <span class="status-dot"></span>
-        <span data-i18n="modal_topbar_tag">PT Kencana Maju Bersama · Enterprise System</span>
-      </div>
-      <button type="button" class="cs-modal-close" onclick="closeCaseStudyModal()" aria-label="Close modal">
-        <span data-i18n="modal_close_btn">Close (Esc)</span>
-        <span>✕</span>
-      </button>
-    </div>
-
-    <!-- Body -->
-    <div class="cs-modal-body">
-
-      <!-- Hero Header -->
-      <p class="cs-hero-eyebrow" data-i18n="modal_eyebrow">Enterprise Case Study · Full-Stack System Architecture</p>
-      <h2 class="cs-modal-title" data-i18n-html="modal_title">Kencana Enterprise CMS &amp;<br><em>Operational Back-Office System</em></h2>
-      <p class="cs-modal-lead" data-i18n="modal_lead">An all-in-one enterprise back-office and content management system (CMS) platform engineered to digitize the end-to-end operational ecosystem of PT Kencana Maju Bersama (Indonesia's premier SNI light steel manufacturer). The platform integrates multi-channel content publishing with an In-House Yoast-Style SEO & AI Engine, HR Career & Applicant Tracking System (ATS), Telemarketing CRM & Leads Valuation, GIS Leaflet Branch Map Management, Dynamic Inquiry Form Builders, and Multi-Tiered Role-Based Access Control (RBAC).</p>
-
-      <!-- Meta Bar -->
-      <div class="cs-meta-bar">
-        <div class="cs-meta-item">
-          <span class="cs-meta-k" data-i18n="modal_meta_role">Role</span>
-          <span class="cs-meta-v" data-i18n="modal_meta_role_v">Full Stack Developer</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-k" data-i18n="modal_meta_company">Company</span>
-          <span class="cs-meta-v">PT Kencana Maju Bersama</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-k" data-i18n="modal_meta_status">System Status</span>
-          <span class="cs-meta-v" data-i18n="modal_meta_status_v">Production Active</span>
-        </div>
-        <div class="cs-meta-item">
-          <span class="cs-meta-k" data-i18n="modal_meta_arch">Core Architecture</span>
-          <span class="cs-meta-v">Vue 3 · TypeScript · PrimeVue · Laravel 11 · FastAPI · Leaflet · Postgres</span>
-        </div>
-      </div>
-
-      <!-- Action Buttons -->
-      <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 3.5rem; flex-wrap: wrap;">
-        <a href="https://kencanaindonesia.co.id/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.75rem 1.8rem; font-size: 0.7rem;">
-          <span data-i18n="modal_btn_visit">Visit Live Website</span>
-          <span>↗</span>
-        </a>
-        <a href="#cs-module-1" class="btn-ghost" style="padding: 0.75rem 1.8rem; font-size: 0.7rem;" onclick="scrollToSection('cs-module-1')">
-          <span data-i18n="modal_btn_seo">Explore Featured SEO Engine</span>
-          <span>↓</span>
-        </a>
-      </div>
-
-      <!-- Key Metrics Grid -->
-      <div class="cs-metrics-grid">
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">8</span>
-          <span class="cs-metric-label">Core Modules</span>
-          <p class="cs-metric-sub">All-in-one operational digitization from HR to Telemarketing.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">15+</span>
-          <span class="cs-metric-label">SEO Parameters</span>
-          <p class="cs-metric-sub">Real-time NLP analysis with Indonesian transition words engine.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">6-Stage</span>
-          <span class="cs-metric-label">HR ATS Pipeline</span>
-          <p class="cs-metric-sub">Comprehensive talent acquisition from Applied to Accepted.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">7-Stage</span>
-          <span class="cs-metric-label">CRM Sales Funnel</span>
-          <p class="cs-metric-sub">Baja Ringan estimation leads integrated with WhatsApp &amp; Excel.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">95KB+</span>
-          <span class="cs-metric-label">Candidate Modal</span>
-          <p class="cs-metric-sub">Deep verification covering education, certs, family &amp; health screening.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">53KB+</span>
-          <span class="cs-metric-label">Canvas Studio</span>
-          <p class="cs-metric-sub">Client-side crop, rotate, flip &amp; filters directly inside browser.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">GIS</span>
-          <span class="cs-metric-label">Map Visualizer</span>
-          <p class="cs-metric-sub">Auto lat-long resolver from Google Maps shortlinks via Leaflet.js.</p>
-        </div>
-        <div class="cs-metric-box">
-          <span class="cs-metric-num">Dual</span>
-          <span class="cs-metric-label">RBAC Security</span>
-          <p class="cs-metric-sub">Frontend Vue Navigation Guards + Laravel Sanctum Permissions.</p>
-        </div>
-      </div>
-
-      <!-- Interactive Nav Tabs -->
-      <div class="cs-nav-tabs">
-        <button type="button" class="cs-tab-btn active" onclick="filterCaseStudyTab('all', this)">All Sections</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('tech', this)">Tech Architecture</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-1', this)">1. Yoast SEO &amp; AI</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-2', this)">2. HR ATS</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-3', this)">3. CRM Leads</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-4', this)">4. GIS Branch Map</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-5', this)">5. Email Broadcast</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-6', this)">6. Image Studio</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-7', this)">7. Dashboard</button>
-        <button type="button" class="cs-tab-btn" onclick="filterCaseStudyTab('mod-8', this)">8. RBAC Security</button>
-      </div>
-
-      <!-- SECTION: TECH STACK & ARCHITECTURE -->
-      <div id="cs-tech" class="cs-tab-content">
-        <div class="cs-section-heading">
-          <h3>Tech Stack &amp; Architectural Layers</h3>
-        </div>
-        <table class="cs-tech-table">
-          <thead>
-            <tr>
-              <th style="width: 22%;">Layer</th>
-              <th style="width: 38%;">Teknologi &amp; Library</th>
-              <th style="width: 40%;">Deskripsi Peran</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="cs-tech-badge">Frontend Admin</span></td>
-              <td>Vue 3 (&lt;script setup&gt;, Composition API), TypeScript, Vite</td>
-              <td>Performa render tinggi, tipe data aman (type-safe), dan reaktivitas modern.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Styling &amp; UI</span></td>
-              <td>Tailwind CSS, PrimeVue, Lucide Icons</td>
-              <td>Desain enterprise modern, konsisten, responsif, dan mendukung Dark Mode.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">State &amp; Routing</span></td>
-              <td>Pinia Store, Vue Router 4</td>
-              <td>Manajemen state modular (authStore, postStore, dll.) &amp; RBAC Navigation Guards.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Peta &amp; Visualisasi</span></td>
-              <td>Leaflet.js, Chart.js</td>
-              <td>Visualisasi data geolokasi cabang dan grafik analitik traffic real-time.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Data &amp; Media</span></td>
-              <td>SheetJS (XLSX), Canvas In-Browser Editor</td>
-              <td>Ekspor/impor spreadsheet leads &amp; manipulasi gambar langsung di browser.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Backend API</span></td>
-              <td>Laravel 10/11 REST API, Laravel Sanctum</td>
-              <td>API performa tinggi, middleware RBAC granular, token security, &amp; rate limiting.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Microservice / AI</span></td>
-              <td>Python FastAPI (seo-engine)</td>
-              <td>Service komputasi analitik NLP dan AI SEO generator.</td>
-            </tr>
-            <tr>
-              <td><span class="cs-tech-badge">Database &amp; DevOps</span></td>
-              <td>PostgreSQL, Docker, Docker Compose</td>
-              <td>Database relasional enterprise berkeandalan tinggi dan multi-container orchestration.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- SECTION: 8 CORE MODULES -->
-      <div id="cs-modules-wrapper">
-        <div class="cs-section-heading">
-          <h3>Modul &amp; Fitur Utama (Deep Dive)</h3>
-        </div>
-
-        <!-- MODULE 1 -->
-        <div id="cs-module-1" class="cs-module-card flagship cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 01 · Fitur Unggulan</p>
-              <h4 class="cs-module-title">In-House Yoast-Style SEO Engine &amp; Content Publishing</h4>
-            </div>
-            <span class="cs-module-pill">NLP &amp; AI Microservice</span>
-          </div>
-          <p class="cs-module-intro">
-            Bukan sekadar form input artikel biasa, modul ini merupakan mesin analitik SEO canggih mandiri (sekelas Yoast SEO WordPress) yang berjalan di atas FastAPI microservice dengan integrasi real-time ke editor artikel Vue 3.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Real-Time SEO &amp; Readability Analyzer</h5>
-              <p class="cs-subfeat-desc">
-                Menganalisis konten secara real-time saat penulis mengetik berdasarkan <strong>15+ parameter</strong> (kepadatan kata kunci/fokus, sebaran subheading H2/H3, panjang kalimat, panjang paragraf, dan keterbacaan). Dilengkapi algoritma deteksi kata hubung (<em>transition words</em>) khusus Bahasa Indonesia (<em>namun, oleh karena itu, sehingga, selain itu, dll.</em>).
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">AI SEO Generator Assistant</h5>
-              <p class="cs-subfeat-desc">
-                Secara otomatis menghasilkan rekomendasi <strong>Focus Keyphrase</strong>, <strong>SEO Title</strong> yang memenuhi standar Google (40–65 karakter), serta <strong>Meta Description persuasif</strong> (110–160 karakter) menggunakan LLM pipeline cerdas.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Live SERP &amp; Social Preview</h5>
-              <p class="cs-subfeat-desc">
-                Simulasi tampilan Google Search (Desktop &amp; Mobile view) serta kartu OpenGraph / Twitter Card Preview sebelum artikel di-publish, menjamin tampilan optimal saat dibagikan ke jejaring sosial.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">SEO Audit Dashboard &amp; Anti-Bot Tracker</h5>
-              <p class="cs-subfeat-desc">
-                Menampilkan skor kesehatan rata-rata seluruh artikel, distribusi skor SEO (0–100), alert artikel yang butuh perbaikan (<em>Needs Work</em>), Quick Edit Modal untuk revisi meta tanpa keluar dari tabel audit, serta tracking pengunjung dengan 24-hour Device ID deduplication.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 2 -->
-        <div id="cs-module-2" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 02 · Talent Acquisition</p>
-              <h4 class="cs-module-title">HR Recruitment &amp; Applicant Tracking System (ATS)</h4>
-            </div>
-            <span class="cs-module-pill">95KB+ Architecture</span>
-          </div>
-          <p class="cs-module-intro">
-            Modul manajemen karir komprehensif yang menyederhanakan proses talent acquisition perusahaan di seluruh cabang manufaktur Kencana di Indonesia.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Job Posting Lifecycle</h5>
-              <p class="cs-subfeat-desc">
-                Buat lowongan baru, publikasikan, perpanjang deadline (<em>extend deadline</em>), atau tutup lowongan (<em>close job</em> dengan opsi otomatis menolak pelamar tersisa dengan notifikasi email resmi).
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Interactive Candidate Pipeline</h5>
-              <p class="cs-subfeat-desc">
-                Pemantauan status pelamar bertahap 6 tahap: <strong>Applied → Screening → Interview → Offered → Accepted → Rejected</strong> dengan visual funnel dan status batch update.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Deep Candidate Profile Modal (95KB+ Module)</h5>
-              <p class="cs-subfeat-desc">
-                Verifikasi pelamar secara komprehensif: Data Diri, Riwayat Pendidikan, Pengalaman Kerja, Sertifikasi Keahlian, Data Keluarga, hingga Screening Riwayat Kesehatan dan akses preview dokumen CV/Portfolio langsung di browser.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Integrated Email Sender &amp; Analytics</h5>
-              <p class="cs-subfeat-desc">
-                Kirim undangan wawancara atau surat penerimaan/penolakan resmi langsung dari sistem ke email pelamar dengan template dinamis dan riwayat Email Log lengkap, didukung analitik rasio konversi rekrutmen.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 3 -->
-        <div id="cs-module-3" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 03 · Sales Conversion</p>
-              <h4 class="cs-module-title">CRM Estimasi Baja Ringan &amp; Telemarketing Leads</h4>
-            </div>
-            <span class="cs-module-pill">WhatsApp &amp; SheetJS</span>
-          </div>
-          <p class="cs-module-intro">
-            Menghubungkan fitur kalkulator interaktif di website publik Kencana dengan tim sales dan telemarketing secara seamless.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Inbound Lead Processing</h5>
-              <p class="cs-subfeat-desc">
-                Menampung hasil perhitungan dari publik untuk konstruksi <strong>Rangka Atap</strong>, <strong>Kebutuhan Genteng/Atap</strong>, <strong>Para-Para</strong>, dan <strong>Plafon Furing</strong> lengkap dengan spesifikasi teknis dan dimensi proyek.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">7-Stage Sales Pipeline</h5>
-              <p class="cs-subfeat-desc">
-                Alur status prospek yang terstruktur: <strong>Inbound CS → Pending → Contacted → Follow Up → Escalated → Order → Completed</strong> untuk menjamin tidak ada prospek yang tertinggal.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Closing &amp; Conversion Tracking</h5>
-              <p class="cs-subfeat-desc">
-                Pencatatan nomor Surat Pesanan (SP), nominal closing transaksi (<em>order amount</em>), dan histori tim yang menangani (<em>contacted by</em>) untuk evaluasi performa sales.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">One-Click WhatsApp &amp; Excel Export</h5>
-              <p class="cs-subfeat-desc">
-                Tombol kontak instan via WhatsApp Web/App dengan pesan pembuka otomatis sesuai kode tiket estimasi serta fitur ekspor data prospek ke format Microsoft Excel (.xlsx) via SheetJS.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 4 -->
-        <div id="cs-module-4" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 04 · Geolocation &amp; Logistics</p>
-              <h4 class="cs-module-title">Interactive GIS Branch Network (Jaringan Cabang)</h4>
-            </div>
-            <span class="cs-module-pill">Leaflet.js &amp; Geo-Parser</span>
-          </div>
-          <p class="cs-module-intro">
-            Pengelolaan dan visualisasi jaringan distributor, depo, dan cabang resmi PT Kencana Maju Bersama di seluruh wilayah Indonesia.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Master Jaringan Distributor &amp; Cabang</h5>
-              <p class="cs-subfeat-desc">
-                Pengelolaan database cabang seluruh Indonesia lengkap dengan alamat, nomor kontak, jam operasional, coverage logistik, dan status aktif cabang.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Leaflet.js Map Visualizer</h5>
-              <p class="cs-subfeat-desc">
-                Penentuan titik lokasi berbasis koordinat latitude &amp; longitude secara presisi pada peta interaktif Leaflet.js dengan custom markers dan info popups interaktif.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Smart Google Maps URL Resolver</h5>
-              <p class="cs-subfeat-desc">
-                Otomasi backend yang mampu mengekstrak koordinat lat-long secara otomatis hanya dari input tautan pendek (<em>shortlink / maps.app.goo.gl</em>) Google Maps tanpa input manual.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Public Sync Integration</h5>
-              <p class="cs-subfeat-desc">
-                Sinkronisasi data cabang secara real-time ke website publik Kencana untuk mempermudah konsumen menemukan toko dan distributor terdekat dari lokasi mereka.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 5 -->
-        <div id="cs-module-5" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 05 · Marketing Automation</p>
-              <h4 class="cs-module-title">Email Marketing &amp; Newsletter Broadcast</h4>
-            </div>
-            <span class="cs-module-pill">Campaign Broadcast</span>
-          </div>
-          <p class="cs-module-intro">
-            Sistem automasi pengiriman kampanye pemasaran dan newsletter terpusat dengan kepatuhan anti-spam ketat.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Subscriber Management</h5>
-              <p class="cs-subfeat-desc">
-                Manajemen daftar penerima newsletter dengan filter status (aktif / berhenti langganan), audit log pendaftaran, dan ekspor data subscriber ke spreadsheet.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Broadcast Campaign Composer</h5>
-              <p class="cs-subfeat-desc">
-                Fitur membuat kampanye email masal dengan rich-text composer, opsi pengiriman uji coba (<em>Test Send</em>) ke email tim internal, serta penjadwalan (<em>Schedule vs Send Now</em>).
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Anti-Spam &amp; Public Unsubscribe</h5>
-              <p class="cs-subfeat-desc">
-                Sistem rate-limiting ketat pada form publik dan kepatuhan terhadap regulasi email internasional dengan tautan one-click unsubscribe yang memproses status secara otomatis.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Campaign Delivery Logs</h5>
-              <p class="cs-subfeat-desc">
-                Audit trail lengkap status pengiriman email broadcast (sent, queued, failed, bounced) untuk memonitor kesehatan server email pengirim.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 6 -->
-        <div id="cs-module-6" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 06 · Client-Side Image Studio</p>
-              <h4 class="cs-module-title">Media Asset Management &amp; In-Browser Image Editor</h4>
-            </div>
-            <span class="cs-module-pill">53KB+ Component</span>
-          </div>
-          <p class="cs-module-intro">
-            Pengelolaan aset media enterprise dilengkapi studio manipulasi gambar berbasis HTML5 Canvas langsung di browser pengguna.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Central Media Library</h5>
-              <p class="cs-subfeat-desc">
-                Manajemen aset gambar/dokumen dengan tampilan Grid/List view, metadata resolusi dimensi, kapasitas file, serta pengelolaan alt text dan caption yang ramah SEO Google.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">In-Browser Image Studio (53KB+ Component)</h5>
-              <p class="cs-subfeat-desc">
-                Fitur canggih untuk memotong (<em>crop</em>), memutar (<em>rotate</em>), membalik (<em>flip</em>), dan menyesuaikan filter gambar langsung di browser tanpa perlu software grafis pihak ketiga sebelum disematkan ke artikel atau produk.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Auto WebP Compression</h5>
-              <p class="cs-subfeat-desc">
-                Optimasi otomatis ukuran file gambar ke format modern berkapasitas ringan untuk mempercepat load time website publik hingga 35%.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Direct Asset Injection</h5>
-              <p class="cs-subfeat-desc">
-                Integrasi satu klik menyisipkan aset dari media library ke dalam artikel blog, katalog produk baja ringan, atau materi kampanye email.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 7 -->
-        <div id="cs-module-7" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 07 · Executive Intelligence</p>
-              <h4 class="cs-module-title">Executive Dashboard &amp; Real-Time Traffic Analytics</h4>
-            </div>
-            <span class="cs-module-pill">Chart.js Analytics</span>
-          </div>
-          <p class="cs-module-intro">
-            Pusat kendali eksekutif yang menyajikan indikator kinerja utama (KPI) lintas departemen perusahaan secara real-time.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Unified Business Metrics</h5>
-              <p class="cs-subfeat-desc">
-                Menampilkan statistik lintas departemen dalam satu layar: SEO Health Overview, Recruitment Funnel, Telemarketing Conversion, dan Traffic Web.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Interactive Chart.js Visuals</h5>
-              <p class="cs-subfeat-desc">
-                Tren kunjungan harian, distribusi perangkat (Mobile vs Desktop), bounce rate, dan ranking halaman terpopuler via visualisasi interaktif Chart.js.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Dashboard Live Activity</h5>
-              <p class="cs-subfeat-desc">
-                Log audit aktivitas pengguna langsung (user logins, content updates, new candidate submissions, new sales leads) yang ter-refresh secara real-time.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Quick Draft Widget</h5>
-              <p class="cs-subfeat-desc">
-                Widget menulis artikel cepat (<em>Quick Draft</em>) langsung dari beranda untuk mencatat ide dan ringkasan berita sebelum dikembangkan ke artikel penuh.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- MODULE 8 -->
-        <div id="cs-module-8" class="cs-module-card cs-tab-content">
-          <div class="cs-module-head">
-            <div>
-              <p class="cs-module-num">Modul 08 · Security &amp; Compliance</p>
-              <h4 class="cs-module-title">Enterprise RBAC &amp; Security Infrastructure</h4>
-            </div>
-            <span class="cs-module-pill">Sanctum &amp; Guards</span>
-          </div>
-          <p class="cs-module-intro">
-            Infrastruktur keamanan berlapis dengan pemisahan peran yang ketat, perlindungan API, serta tata kelola konfigurasi global website.
-          </p>
-          <div class="cs-subfeatures">
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Granular Role-Based Access Control</h5>
-              <p class="cs-subfeat-desc">
-                Pemisahan peran ketat antara <strong>Super Admin</strong>, <strong>Admin</strong>, <strong>Content Writer</strong>, <strong>HR</strong>, dan <strong>Telemarketing</strong>, mencegah akses silang departemen yang tidak berwenang.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Dual-Layer Defense Mechanism</h5>
-              <p class="cs-subfeat-desc">
-                Perlindungan ganda: <strong>Frontend Vue Navigation Guard</strong> (otomatis sembunyikan menu &amp; tangani redirect 403 Forbidden) serta <strong>Laravel Sanctum Permissions Middleware</strong> di backend.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">API Hardening &amp; Rate Limiting</h5>
-              <p class="cs-subfeat-desc">
-                Perlindungan terhadap brute-force attack dengan pembatasan request (<em>rate throttling</em>), hash enkripsi password/token, dan validasi bearer token Sanctum ketat.
-              </p>
-            </div>
-            <div class="cs-subfeat-item">
-              <h5 class="cs-subfeat-title">Global Enterprise Settings</h5>
-              <p class="cs-subfeat-desc">
-                Konfigurasi Schema.org JSON-LD (Rich Snippet Google), Google Analytics 4 &amp; Google Tag Manager ID, Webmaster Site Verification, serta preferensi tema Dark/Light mode sistem.
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /cs-modules-wrapper -->
-
-      <!-- Modal Footer -->
-      <div class="cs-modal-footer">
-        <div>
-          <p style="font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);">
-            Impact &amp; Architecture Summary
-          </p>
-          <p style="font-size: 0.85rem; color: rgba(240,235,224,0.7); max-width: 32rem; margin-top: 0.4rem; line-height: 1.6;" data-i18n="modal_footer_summary">This platform successfully replaced the legacy WordPress infrastructure with a high-performance modular ecosystem, streamlining HR candidate screening, accelerating telemarketing response times, and maximizing Google SEO visibility for Kencana.</p>
-        </div>
-        <div style="display: flex; gap: 1rem; align-items: center;">
-          <a href="https://kencanaindonesia.co.id/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.65rem 1.5rem; font-size: 0.68rem;">
-            <span data-i18n="modal_btn_visit">Visit Live Website</span>
-            <span>↗</span>
-          </a>
-          <button type="button" class="btn-ghost" style="padding: 0.65rem 1.5rem; font-size: 0.68rem; cursor: pointer;" onclick="closeCaseStudyModal()">
-            <span data-i18n="modal_btn_close">Close Modal</span>
-          </button>
-        </div>
-      </div>
-
-    </div><!-- /cs-modal-body -->
-  </div><!-- /cs-modal-window -->
-</div>
-
-<footer>
-  <p class="footer-copy" data-i18n="footer_copy">© 2026 Devita Melya — All rights reserved</p>
-  <a href="#hero" class="footer-back" data-i18n="footer_back">Back to top ↑</a>
-</footer>
-
-<script>
-  const cursor = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  let mx = 0, my = 0, rx = 0, ry = 0;
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
-  function animCursor() {
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animCursor);
-  }
-  animCursor();
-
-  // Case Study Modal Handlers
-  function openCaseStudyModal(e) {
-    if (e) e.preventDefault();
-    const modal = document.getElementById('case-study-modal');
-    if (!modal) return;
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
-    modal.scrollTop = 0;
-  }
-
-  function closeCaseStudyModal() {
-    const modal = document.getElementById('case-study-modal');
-    if (!modal) return;
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  function handleBackdropClick(e) {
-    if (e.target && e.target.id === 'case-study-modal') {
-      closeCaseStudyModal();
-    }
-  }
-
-  function scrollToSection(id) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
-  function filterCaseStudyTab(tabId, btn) {
-    document.querySelectorAll('.cs-tab-btn').forEach(b => b.classList.remove('active'));
-    if (btn) btn.classList.add('active');
-
-    const techSec = document.getElementById('cs-tech');
-    const modules = document.querySelectorAll('.cs-module-card');
-
-    if (tabId === 'all') {
-      if (techSec) techSec.style.display = 'block';
-      modules.forEach(m => m.style.display = 'block');
-    } else if (tabId === 'tech') {
-      if (techSec) {
-        techSec.style.display = 'block';
-        techSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      modules.forEach(m => m.style.display = 'none');
-    } else {
-      if (techSec) techSec.style.display = 'none';
-      const modMap = {
-        'mod-1': 'cs-module-1',
-        'mod-2': 'cs-module-2',
-        'mod-3': 'cs-module-3',
-        'mod-4': 'cs-module-4',
-        'mod-5': 'cs-module-5',
-        'mod-6': 'cs-module-6',
-        'mod-7': 'cs-module-7',
-        'mod-8': 'cs-module-8'
-      };
-      const targetId = modMap[tabId];
-      modules.forEach(m => {
-        if (m.id === targetId) {
-          m.style.display = 'block';
-          m.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        } else {
-          m.style.display = 'none';
-        }
-      });
-    }
-  }
-
-  window.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeCaseStudyModal();
-  });
-
-  document.addEventListener('mouseover', e => {
-    if (e.target.closest('a, button, .project-item, .cs-tab-btn')) {
-      ring.style.transform = 'translate(-50%,-50%) scale(1.8)';
-      ring.style.borderColor = 'rgba(200,169,110,0.8)';
-    }
-  });
-  document.addEventListener('mouseout', e => {
-    if (e.target.closest('a, button, .project-item, .cs-tab-btn')) {
-      ring.style.transform = 'translate(-50%,-50%) scale(1)';
-      ring.style.borderColor = 'rgba(200,169,110,0.5)';
-    }
-  });
-
-  const revealEls = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => obs.observe(el));
-
-  // Dual-Language (ID / EN) Internationalization Engine
-  const i18nData = {
-    id: {
-      nav_skills: "Keahlian",
-      nav_experience: "Pengalaman",
-      nav_projects: "Proyek",
-      nav_contact: "Kontak",
-      hero_img_label: "Junior Software Developer — 2026",
-      hero_eyebrow: "Terbuka untuk peluang karir",
-      hero_title_text: "Junior Software Developer · Full Stack",
-      hero_desc: "Lulusan Teknologi Informasi dari Universitas Brawijaya dengan pengalaman langsung membangun platform enterprise dan sistem back-office yang scalable. Saat ini mengembangkan sistem all-in-one Enterprise CMS & Operational Back-Office di PT Kencana Maju Bersama, sebelumnya menyelesaikan MagangHub Batch 2 di CEBES Indonesia, membangun aplikasi full-stack tangguh dengan Vue 3, TypeScript, Laravel, FastAPI, dan PostgreSQL.",
-      hero_cta_cs: "Studi Kasus Unggulan",
-      hero_cta_projects: "Lihat Semua Proyek",
-      scroll_hint: "Gulir",
-      skills_label: "Keahlian Teknis",
-      skills_h2: "Teknologi<br>yang Saya <em>Kuasai</em>",
-      skills_lead: "Berpengalaman dalam pengembangan web enterprise, sistem full-stack, dan arsitektur aplikasi modern melalui program magang dan proyek industri.",
-      exp_label: "Jejak Karir",
-      exp_h2: "Pengalaman<br><em>Profesional</em>",
-      exp_lead: "Rekam jejak terbukti dalam membangun platform back-office enterprise, ekosistem CMS kustom, dan arsitektur sistem di sektor manufaktur, BUMN, dan komersial.",
-      exp1_period: "Sep 2026 — Sekarang",
-      exp1_role: "Full Stack Developer",
-      exp1_badge: "CMS & Back-Office Enterprise Unggulan",
-      exp1_desc1: "Merancang dan mengembangkan platform enterprise back-office serta CMS all-in-one untuk produsen baja ringan ber-SNI terkemuka di Indonesia. Memodernisasi infrastruktur lama WordPress menjadi arsitektur kustom berkinerja tinggi menggunakan Vue 3 (&lt;script setup&gt;, Composition API), TypeScript, PrimeVue, Pinia, Laravel 11 REST API, dan Python FastAPI.",
-      exp1_desc2: "Membangun 8 modul operasional utama mencakup In-House Yoast-style SEO & AI Engine dengan analisis NLP bahasa Indonesia real-time (15+ parameter), Applicant Tracking System (ATS) HR, CRM telemarketing prospek estimasi baja ringan, jaringan cabang GIS Leaflet.js, studio canvas gambar in-browser, serta RBAC bertingkat.",
-      exp1_btn_cs: "Baca Studi Kasus",
-      exp1_btn_site: "Kunjungi Website Live",
-      exp2_period: "Nov 2025 — Mei 2026",
-      exp2_role: "Magang Junior Software Developer",
-      exp2_desc: "Mengembangkan aplikasi web enterprise menggunakan Vue.js, .NET, C#, dan PostgreSQL dalam lingkungan proyek nyata. Mengimplementasikan fitur baru dan menyelesaikan bug dalam sprint Agile, mengoptimalkan query PostgreSQL untuk meningkatkan performa data, serta berkolaborasi lintas fungsi.",
-      exp3_period: "Sep 2025 — Okt 2025",
-      exp3_role: "Peserta Pelatihan Front-End Developer",
-      exp3_badge: "Pelatihan & Sertifikasi BNSP",
-      exp3_desc: "Mengembangkan website layanan IT menggunakan HTML, CSS, dan JavaScript. Mendesain UI/UX responsif yang meningkatkan interaksi pengguna hingga 20%, mempercepat kecepatan loading halaman hingga 35%, serta meraih sertifikasi nasional BNSP Junior Web Developer.",
-      exp4_period: "Agu 2024 — Des 2024",
-      exp4_role: "Magang Full Stack Developer",
-      exp4_badge: "Magang BUMN",
-      exp4_desc: "Mengembangkan aplikasi web internal dan platform alur kerja digital untuk BUMN manufaktur sarana perkeretaapian Indonesia. Membangun antarmuka responsif, mengimplementasikan RESTful API backend, dan berkolaborasi erat dengan tim rekayasa lintas fungsi selama 5 bulan di lokasi.",
-      projects_label: "Karya Terpilih",
-      projects_h2: "Proyek yang Saya<br><em>Bangun</em>",
-      proj1_desc: "Website proyek internal yang menampilkan layanan, paket harga, dan portofolio secara profesional.",
-      proj2_desc: "Website simulasi kredit mobil untuk membantu pengguna menghitung estimasi angsuran cicilan.",
-      proj3_desc: "Proyek magang untuk mengunggah dan menandatangani dokumen PDF secara digital.",
-      proj4_desc: "Perangkat IoT berbasis ESP32 untuk memantau suhu dan kelembaban pada lingkungan greenhouse.",
-      proj5_desc: "Dashboard pemantauan greenhouse real-time dengan fitur kontrol otomatisasi.",
-      proj6_desc: "Platform produktivitas mahasiswa dengan manajemen tugas dan sumber belajar terintegrasi.",
-      proj7_desc: "Platform ulasan kecantikan dengan rekomendasi dan sistem rating produk.",
-      proj8_desc: "Alat sandi teks yang mengenkripsi teks melalui transformasi keyboard (flip horizontal, flip vertikal, shift melingkar).",
-      proj9_desc: "Aplikasi dashboard modern untuk membantu administrator memantau dan mengelola data secara efisien dengan ringkasan statistik dan navigasi intuitif.",
-      proj10_desc: "Pembangunan ulang platform enterprise dari WordPress menjadi ekosistem kustom: katalog publik Nuxt 3, CMS Vue 3 + PrimeVue, REST API Laravel & PostgreSQL, serta mesin SEO FastAPI dengan 16 modul. Terkontainerisasi dengan Docker.",
-      proj11_desc: "Platform pengarsipan dokumen fisik berbasis QR Code dengan pemindaian mobile-first, pelacakan pinjaman, kontrol konkurensi, dan pemantauan administratif real-time.",
-      proj12_desc: "Platform layanan komersial untuk klien Qatar, dikembangkan selama magang di CEBES Indonesia. Berkontribusi sebagai full-stack developer membangun antarmuka dan fitur manajemen admin, mengintegrasikan API .NET dengan PostgreSQL, dan menyelesaikan sprint via GitHub.",
-      contact_label: "Hubungi Saya",
-      contact_h2: "Tertarik berkolaborasi?<br><em>Mari berdiskusi.</em>",
-      contact_lead: "Terbuka untuk peluang kerja full-time serta kolaborasi proyek software engineering, web development, dan platform enterprise.",
-      contact_cv_label: "Resume",
-      contact_cv_val: "Unduh CV",
-      footer_copy: "© 2026 Devita Melya — Hak Cipta Dilindungi",
-      footer_back: "Kembali ke atas ↑",
-      modal_topbar_tag: "PT Kencana Maju Bersama · Sistem Enterprise",
-      modal_close_btn: "Tutup (Esc)",
-      modal_eyebrow: "Studi Kasus Enterprise · Arsitektur Sistem Full-Stack",
-      modal_title: "Kencana Enterprise CMS &amp;<br><em>Operational Back-Office System</em>",
-      modal_lead: "Sebuah platform enterprise back-office & content management system (CMS) all-in-one yang dibangun untuk mendigitalkan seluruh ekosistem operasional PT Kencana Maju Bersama (manufaktur baja ringan ber-SNI di Indonesia). Platform ini mengintegrasikan Content Publishing dengan In-House Yoast-Style SEO & AI Engine, Applicant Tracking System (ATS) HR Rekrutmen, CRM Telemarketing & Estimasi Prospek (Leads), Manajemen Jaringan Cabang berbasis GIS Map, Dynamic Form Builder, serta Role-Based Access Control (RBAC) bertingkat.",
-      modal_meta_role: "Peran",
-      modal_meta_role_v: "Full Stack Developer",
-      modal_meta_company: "Perusahaan",
-      modal_meta_status: "Status Sistem",
-      modal_meta_status_v: "Aktif di Produksi",
-      modal_meta_arch: "Arsitektur Inti",
-      modal_btn_visit: "Kunjungi Website Live",
-      modal_btn_seo: "Lihat Fitur SEO Engine",
-      modal_footer_summary: "Platform ini sukses menggantikan CMS WordPress lama dengan sistem modular berkinerja tinggi, memangkas proses rekrutmen HR, mempercepat respons telemarketing leads, dan mengangkat skor SEO konten Kencana.",
-      modal_btn_close: "Tutup Modal"
-    },
-    en: {
-      nav_skills: "Skills",
-      nav_experience: "Experience",
-      nav_projects: "Projects",
-      nav_contact: "Contact",
-      hero_img_label: "Junior Software Developer — 2026",
-      hero_eyebrow: "Open to opportunities",
-      hero_title_text: "Junior Software Developer · Full Stack",
-      hero_desc: "Information Technology graduate from Universitas Brawijaya with hands-on experience engineering enterprise platforms and scalable back-office systems. Currently developing the all-in-one Enterprise CMS & Operational Back-Office System at PT Kencana Maju Bersama, previously completed MagangHub Batch 2 at CEBES Indonesia, delivering robust full-stack applications with Vue 3, TypeScript, Laravel, FastAPI, and PostgreSQL.",
-      hero_cta_cs: "Featured Case Study",
-      hero_cta_projects: "View All Projects",
-      scroll_hint: "Scroll",
-      skills_label: "Technical Expertise",
-      skills_h2: "Technologies<br>I <em>work</em><br>with",
-      skills_lead: "Experienced in enterprise web development, full-stack systems, and modern application architecture through internships and industry projects.",
-      exp_label: "Career Path",
-      exp_h2: "Professional<br><em>Experience</em>",
-      exp_lead: "Proven track record engineering enterprise back-office platforms, custom CMS ecosystems, and microservices across manufacturing, state-owned enterprise (BUMN), and commercial sectors.",
-      exp1_period: "Sep 2026 — Present",
-      exp1_role: "Full Stack Developer",
-      exp1_badge: "Flagship Enterprise CMS & Back-Office",
-      exp1_desc1: "Architected and developed the all-in-one enterprise back-office system and CMS for Indonesia's premier SNI light steel manufacturer. Modernized the legacy WordPress infrastructure into a custom high-performance architecture using Vue 3 (&lt;script setup&gt;, Composition API), TypeScript, PrimeVue, Pinia, Laravel 11 REST API, and Python FastAPI.",
-      exp1_desc2: "Delivered 8 core operational modules including an In-House Yoast-style SEO & AI engine with real-time Indonesian NLP analysis (15+ parameters), HR Applicant Tracking System (ATS), CRM Baja Ringan estimation telemarketing leads, Leaflet.js GIS branch network, in-browser canvas image studio, and dual-layer RBAC.",
-      exp1_btn_cs: "Read Case Study",
-      exp1_btn_site: "Visit Live Site",
-      exp2_period: "Nov 2025 — May 2026",
-      exp2_role: "Junior Software Developer Intern",
-      exp2_desc: "Developed enterprise web applications using Vue.js, .NET, C#, and PostgreSQL in real-world project environments. Implemented new features and resolved application bugs within Agile development sprints, optimized PostgreSQL queries to improve data access and application performance, and collaborated with cross-functional teams on feature enhancements.",
-      exp3_period: "Sep 2025 — Oct 2025",
-      exp3_role: "Front-End Developer Trainee",
-      exp3_badge: "Training & Certification",
-      exp3_desc: "Developed IT service website using HTML, CSS, and JavaScript. Designed responsive UI/UX, increasing user interaction by up to 20%, optimized page load speeds by up to 35%, and ensured cross-device compatibility. Awarded BNSP Junior Web Developer national certification.",
-      exp4_period: "Aug 2024 — Dec 2024",
-      exp4_role: "Full Stack Developer Intern",
-      exp4_badge: "BUMN Internship",
-      exp4_desc: "Engineered internal web applications and digital workflow platforms for Indonesia's state-owned rolling stock manufacturer. Developed responsive front-end interfaces, implemented RESTful backend APIs, and collaborated with cross-functional engineering teams during a 5-month intensive on-site program.",
-      projects_label: "Selected Work",
-      projects_h2: "Projects I've<br><em>built</em>",
-      proj1_desc: "Internal project website showcasing services, pricing, and portfolio professionally.",
-      proj2_desc: "Car loan simulation website helping users calculate installment estimations.",
-      proj3_desc: "Internship project for uploading and digitally signing PDF documents.",
-      proj4_desc: "ESP32-based IoT device for monitoring temperature and humidity in greenhouse environments.",
-      proj5_desc: "Real-time greenhouse monitoring dashboard with automatic control features.",
-      proj6_desc: "Student productivity platform with task management and learning resources.",
-      proj7_desc: "Beauty review platform featuring recommendations and product ratings.",
-      proj8_desc: "Text cipher tool that encodes text through a series of keyboard transformations (horizontal flip, vertical flip, and circular shift).",
-      proj9_desc: "A modern dashboard application designed to help administrators monitor and manage data efficiently with statistical summaries and intuitive navigation.",
-      proj10_desc: "Enterprise platform rebuild from WordPress into a custom-coded ecosystem: Nuxt 3 public catalog, Vue 3 + PrimeVue CMS, Laravel REST API & PostgreSQL, and FastAPI SEO engine with 16 modules. Containerized with Docker.",
-      proj11_desc: "QR Code-based physical document archiving platform featuring mobile-first scanning, loan tracking, concurrency control, and real-time administrative monitoring.",
-      proj12_desc: "Commercial services platform for a Qatar-based client, developed during internship at CEBES Indonesia. Contributed as full-stack developer building user interfaces and admin management features, integrating .NET APIs with PostgreSQL, and resolving sprint tasks via GitHub.",
-      contact_label: "Get In Touch",
-      contact_h2: "Have a project in mind?<br><em>Let's talk.</em>",
-      contact_lead: "Open to full-time opportunities and collaborative projects in software engineering, web development, and enterprise applications.",
-      contact_cv_label: "Resume",
-      contact_cv_val: "Download CV",
-      footer_copy: "© 2026 Devita Melya — All rights reserved",
-      footer_back: "Back to top ↑",
-      modal_topbar_tag: "PT Kencana Maju Bersama · Enterprise System",
-      modal_close_btn: "Close (Esc)",
-      modal_eyebrow: "Enterprise Case Study · Full-Stack System Architecture",
-      modal_title: "Kencana Enterprise CMS &amp;<br><em>Operational Back-Office System</em>",
-      modal_lead: "An all-in-one enterprise back-office and content management system (CMS) platform engineered to digitize the end-to-end operational ecosystem of PT Kencana Maju Bersama (Indonesia's premier SNI light steel manufacturer). The platform integrates multi-channel content publishing with an In-House Yoast-Style SEO & AI Engine, HR Career & Applicant Tracking System (ATS), Telemarketing CRM & Leads Valuation, GIS Leaflet Branch Map Management, Dynamic Inquiry Form Builders, and Multi-Tiered Role-Based Access Control (RBAC).",
-      modal_meta_role: "Role",
-      modal_meta_role_v: "Full Stack Developer",
-      modal_meta_company: "Company",
-      modal_meta_status: "System Status",
-      modal_meta_status_v: "Production Active",
-      modal_meta_arch: "Core Architecture",
-      modal_btn_visit: "Visit Live Website",
-      modal_btn_seo: "Explore Featured SEO Engine",
-      modal_footer_summary: "This platform successfully replaced the legacy WordPress infrastructure with a high-performance modular ecosystem, streamlining HR candidate screening, accelerating telemarketing response times, and maximizing Google SEO visibility for Kencana.",
-      modal_btn_close: "Close Modal"
-    }
-  };
-
-  function setLanguage(lang) {
-    if (!i18nData[lang]) lang = 'en';
-    document.documentElement.lang = lang;
-    
-    // Update button active state
-    const btnId = document.getElementById('lang-btn-id');
-    const btnEn = document.getElementById('lang-btn-en');
-    if (btnId) btnId.classList.toggle('active', lang === 'id');
-    if (btnEn) btnEn.classList.toggle('active', lang === 'en');
-    
-    // Update text elements
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (i18nData[lang] && i18nData[lang][key]) {
-        el.textContent = i18nData[lang][key];
-      }
-    });
-
-    // Update HTML elements
-    document.querySelectorAll('[data-i18n-html]').forEach(el => {
-      const key = el.getAttribute('data-i18n-html');
-      if (i18nData[lang] && i18nData[lang][key]) {
-        el.innerHTML = i18nData[lang][key];
-      }
-    });
-
-    try {
-      localStorage.setItem('portfolio_lang_v2', lang);
-    } catch(e) {}
-  }
-
-  // Initialize language on load (default to 'id' or saved)
-  document.addEventListener('DOMContentLoaded', () => {
-    const savedLang = localStorage.getItem('portfolio_lang_v2') || 'en';
-    setLanguage(savedLang);
-  });
-  // Immediate run as fallback
-  const initialLang = localStorage.getItem('portfolio_lang_v2') || 'en';
-  setLanguage(initialLang);
-
-</script>
-</body>
-</html>
+</main>
+<footer>© 2026 Devita Melya Sari <a href="#top" data-i18n="footer_back">Back to top ↑</a></footer>
+</body></html>

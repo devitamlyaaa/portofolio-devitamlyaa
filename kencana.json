@@ -1,0 +1,215 @@
+{
+  "metrics": [
+    [
+      "Catalog",
+      "Standardized product pages",
+      "Halaman produk terstandar",
+      "Katalog"
+    ],
+    [
+      "API",
+      "Documented endpoints",
+      "Endpoint terdokumentasi"
+    ],
+    [
+      "CRM",
+      "Legacy customer data migration",
+      "Migrasi data pelanggan lama"
+    ],
+    [
+      "ID / EN",
+      "Bilingual website",
+      "Situs dua bahasa"
+    ],
+    [
+      "Modules",
+      "Marketing, hiring and operations",
+      "Pemasaran, rekrutmen, dan operasional",
+      "Modul"
+    ],
+    [
+      "End-to-end",
+      "development ownership",
+      "tanggung jawab pengembangan"
+    ]
+  ],
+  "assets": {
+    "website/overview": {
+      "title": "Corporate website",
+      "id": "Situs publik dan pengalaman pelanggan",
+      "approved": false
+    },
+    "website/workflow": {
+      "title": "Public website & customer experience · Workflow",
+      "id": "Situs publik dan pengalaman pelanggan · Alur kerja",
+      "approved": false
+    },
+    "seo/overview": {
+      "title": "Content management & SEO",
+      "id": "Manajemen konten dan SEO",
+      "approved": false
+    },
+    "seo/workflow": {
+      "title": "Content management & SEO · Workflow",
+      "id": "Manajemen konten dan SEO · Alur kerja",
+      "approved": false
+    },
+    "careers/overview": {
+      "title": "Recruitment & careers",
+      "id": "Rekrutmen dan karier",
+      "approved": false
+    },
+    "careers/workflow": {
+      "title": "Recruitment & careers · Workflow",
+      "id": "Rekrutmen dan karier · Alur kerja",
+      "approved": false
+    },
+    "crm/overview": {
+      "title": "CRM & telemarketing",
+      "id": "CRM dan telemarketing",
+      "approved": false
+    },
+    "crm/workflow": {
+      "title": "CRM & telemarketing · Workflow",
+      "id": "CRM dan telemarketing · Alur kerja",
+      "approved": false
+    },
+    "budget/overview": {
+      "title": "Marketing budgets",
+      "id": "Anggaran pemasaran",
+      "approved": false
+    },
+    "budget/workflow": {
+      "title": "Marketing budgets · Workflow",
+      "id": "Anggaran pemasaran · Alur kerja",
+      "approved": false
+    },
+    "social/overview": {
+      "title": "Social media & digital marketing",
+      "id": "Media sosial dan pemasaran digital",
+      "approved": false
+    },
+    "social/workflow": {
+      "title": "Social media & digital marketing · Workflow",
+      "id": "Media sosial dan pemasaran digital · Alur kerja",
+      "approved": false
+    },
+    "nmcc/overview": {
+      "title": "NMCC management",
+      "id": "Manajemen NMCC",
+      "approved": false
+    },
+    "nmcc/workflow": {
+      "title": "NMCC management · Workflow",
+      "id": "Manajemen NMCC · Alur kerja",
+      "approved": false
+    },
+    "event/overview": {
+      "title": "Event management",
+      "id": "Manajemen acara",
+      "approved": false
+    },
+    "event/workflow": {
+      "title": "Event management · Workflow",
+      "id": "Manajemen acara · Alur kerja",
+      "approved": false
+    },
+    "admin/overview": {
+      "title": "Admin dashboard",
+      "id": "Administrasi sistem",
+      "approved": false
+    },
+    "admin/workflow": {
+      "title": "System administration · Workflow",
+      "id": "Administrasi sistem · Alur kerja",
+      "approved": false
+    },
+    "devops/overview": {
+      "title": "DevOps & deployment",
+      "id": "DevOps dan deployment",
+      "approved": false
+    },
+    "devops/workflow": {
+      "title": "DevOps & deployment · Workflow",
+      "id": "DevOps dan deployment · Alur kerja",
+      "approved": false
+    },
+    "evidence/contributions": {
+      "title": "GitHub contributions",
+      "id": "Kontribusi GitHub",
+      "approved": false
+    },
+    "evidence/commits": {
+      "title": "Commit history",
+      "id": "Riwayat commit",
+      "approved": false
+    },
+    "evidence/pull-requests": {
+      "title": "Pull requests, if available",
+      "id": "Pull request jika tersedia",
+      "approved": false
+    },
+    "evidence/actions": {
+      "title": "GitHub Actions workflow",
+      "id": "Alur GitHub Actions",
+      "approved": false
+    },
+    "documentation/swagger": {
+      "title": "Swagger API reference",
+      "id": "Referensi API Swagger",
+      "approved": false
+    },
+    "architecture/system": {
+      "title": "System diagram",
+      "id": "Diagram sistem",
+      "approved": false
+    },
+    "evidence/dashboard": {
+      "title": "Sanitized dashboard",
+      "id": "Dasbor tersensor",
+      "approved": false
+    },
+    "documentation/technical": {
+      "title": "Technical notes",
+      "id": "Catatan teknis",
+      "approved": false
+    },
+    "documentation/guide": {
+      "title": "Operational guidebook",
+      "id": "Panduan operasional",
+      "approved": false
+    },
+    "documentation/handover": {
+      "title": "Developer handover",
+      "id": "Serah terima pengembang",
+      "approved": false
+    }
+  },
+  "pendingMetrics": [
+    [
+      "54",
+      "standardized product pages",
+      "halaman produk terstandar"
+    ],
+    [
+      "196",
+      "documented API endpoints",
+      "endpoint API terdokumentasi"
+    ],
+    [
+      "2,356",
+      "legacy customer records imported",
+      "data pelanggan lama diimpor"
+    ],
+    [
+      "2",
+      "website languages",
+      "bahasa situs"
+    ],
+    [
+      "10+",
+      "functional modules",
+      "modul fungsional"
+    ]
+  ]
+}

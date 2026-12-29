@@ -1,14 +1,16 @@
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --cream: #F0EBE0;
+    --cream: #F2EFE9;
     --off-white: #FAF8F4;
-    --ink: #0E0C09;
-    --ink-mid: #2A2520;
+    --ink: #0C0A08;
+    --ink-mid: #1A1713;
     --accent: #C8A96E;
     --accent-dark: #A0844A;
-    --muted: #7A7268;
-    --rule: rgba(200,169,110,0.25);
+    --muted: #8E867B;
+    --rule: rgba(200,169,110,0.22);
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'DM Mono', monospace;
   }
 
   html { scroll-behavior: smooth; }
@@ -16,35 +18,11 @@
   body {
     background: var(--ink);
     color: var(--cream);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-weight: 300;
-    overflow-x: hidden;
-    cursor: none;
-  }
 
-  .cursor {
-    position: fixed;
-    top: 0; left: 0;
-    width: 10px; height: 10px;
-    background: var(--accent);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transition: transform 0.15s ease;
-    transform: translate(-50%, -50%);
+
   }
-  .cursor-ring {
-    position: fixed;
-    top: 0; left: 0;
-    width: 40px; height: 40px;
-    border: 1px solid rgba(200,169,110,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: all 0.3s ease;
-  }
-  body:hover .cursor-ring { opacity: 1; }
 
   nav {
     position: fixed;
@@ -64,9 +42,10 @@
     background: var(--rule);
   }
   .nav-logo {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.05em;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color: var(--cream);
     text-decoration: none;
   }
@@ -76,7 +55,7 @@
     list-style: none;
   }
   .nav-links a {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -117,7 +96,7 @@
     bottom: 3rem;
     left: 1.5rem;
     writing-mode: vertical-lr;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -144,14 +123,14 @@
     position: absolute;
     top: 7rem;
     right: 5rem;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.15em;
     color: var(--muted);
   }
 
   .hero-eyebrow {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -162,7 +141,7 @@
   }
 
   h1.hero-name {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(2.3rem, 4.2vw, 3.8rem);
     font-weight: 800;
     line-height: 1.08;
@@ -225,7 +204,7 @@
     padding: 0.85rem 2rem;
     background: var(--accent);
     color: var(--ink);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -235,19 +214,7 @@
     position: relative;
     overflow: hidden;
   }
-  .btn-primary::after {
-    content: '';
-    position: absolute;
-    bottom: 0; left: 0;
-    width: 100%; height: 100%;
-    background: var(--ink);
-    transform: translateY(101%);
-    transition: transform 0.4s cubic-bezier(0.77,0,0.175,1);
-  }
-  .btn-primary:hover { color: var(--accent); }
-  .btn-primary:hover::after { transform: translateY(0); }
-  .btn-primary span { position: relative; z-index: 1; }
-
+  .btn-primary:hover { background: var(--cream); }
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -255,7 +222,7 @@
     padding: 0.85rem 2rem;
     border: 1px solid rgba(200,169,110,0.4);
     color: var(--muted);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -277,7 +244,7 @@
   }
   .scroll-hint span {
     writing-mode: vertical-lr;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -326,7 +293,7 @@
     display: inline-flex;
     align-items: center;
     gap: 1.5rem;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -353,7 +320,7 @@
     border-bottom: 1px solid var(--rule);
   }
   .section-label {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -368,12 +335,13 @@
     font-size: 0.6rem;
   }
   .skills-header h2 {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 400;
-    line-height: 1.15;
+    font-family: var(--font-sans);
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     color: var(--cream);
-    margin-top: 1.5rem;
+    margin-bottom: 2rem;
   }
   .skills-header h2 em {
     font-style: italic;
@@ -401,16 +369,16 @@
   }
   .skill-card:hover { background: var(--ink-mid); }
   .skill-tag {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 1rem;
-    opacity: 0.7;
+    opacity: 1;
   }
   .skill-card h3 {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-size: 1rem;
     font-weight: 500;
     color: var(--cream);
@@ -422,7 +390,7 @@
     gap: 0.4rem;
   }
   .skill-pill {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.05em;
     color: var(--muted);
@@ -443,13 +411,18 @@
     margin-bottom: 4rem;
   }
   .projects-head h2 {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: clamp(2rem, 4vw, 3.2rem);
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
     color: var(--cream);
-    line-height: 1.1;
   }
-  .projects-head h2 em { font-style: italic; color: var(--accent); }
+  .projects-head h2 em {
+    font-style: normal;
+    font-weight: 800;
+    color: var(--accent);
+  }
 
   .project-list { display: flex; flex-direction: column; }
   .project-item {
@@ -467,15 +440,16 @@
   .project-item:hover { padding-left: 1rem; }
   .project-item:hover .project-num { color: var(--accent); }
   .project-num {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--muted);
     transition: color 0.3s;
   }
   .project-name {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.4rem;
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--cream);
     transition: color 0.3s;
   }
@@ -492,7 +466,7 @@
     justify-content: flex-end;
   }
   .ptag {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.08em;
     color: var(--muted);
@@ -518,7 +492,7 @@
   }
   .exp-item:last-child { border-bottom: 1px solid var(--rule); }
   .exp-period {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     color: var(--muted);
@@ -526,14 +500,14 @@
     margin-bottom: 0.75rem;
   }
   .exp-role {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-size: 1.15rem;
     font-weight: 400;
     color: var(--cream);
     margin-bottom: 0.4rem;
   }
   .exp-company {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--accent);
     letter-spacing: 0.1em;
@@ -546,7 +520,7 @@
   }
   .exp-badge {
     display: inline-block;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.6rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -564,13 +538,18 @@
     align-items: center;
   }
   .contact-big {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-size: clamp(2.5rem, 5vw, 4.5rem);
-    font-weight: 400;
+    font-weight: 800;
+    letter-spacing: -0.035em;
     line-height: 1.1;
     color: var(--cream);
   }
-  .contact-big em { font-style: italic; color: var(--accent); }
+  .contact-big em {
+    font-style: normal;
+    font-weight: 800;
+    color: var(--accent);
+  }
   .contact-sub {
     margin-top: 1.5rem;
     font-size: 0.9rem;
@@ -595,7 +574,7 @@
   .contact-link-item:last-child { border-bottom: 1px solid var(--rule); }
   .contact-link-item:hover { padding-left: 0.75rem; }
   .cli-label {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -604,7 +583,7 @@
     margin-bottom: 0.3rem;
   }
   .cli-value {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
     font-size: 0.95rem;
     color: var(--cream);
     transition: color 0.3s;
@@ -625,13 +604,13 @@
     border-top: 1px solid var(--rule);
   }
   .footer-copy {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     color: var(--muted);
   }
   .footer-back {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.65rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -643,16 +622,6 @@
     transition: color 0.3s;
   }
   .footer-back:hover { color: var(--accent); }
-
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.22s; }
-  .reveal-delay-3 { transition-delay: 0.34s; }
 
   /* Desktop Short-Screen Responsive: ensures full hero fits on initial load */
   @media (min-width: 769px) and (max-height: 750px) {
@@ -857,483 +826,133 @@
       font-size: 0.78rem;
       line-height: 1.55;
     }
-  }
+}
 
-  /* Experience & Action Buttons */
-  .exp-cs-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1.15rem;
-    background: var(--accent);
-    color: var(--ink);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    font-weight: 500;
-    border: 1px solid var(--accent);
-    cursor: pointer;
-    transition: all 0.3s ease;
-  }
-  .exp-cs-btn:hover {
-    background: var(--cream);
-    border-color: var(--cream);
-    color: var(--ink);
-  }
-  .exp-site-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 1.15rem;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s ease;
-  }
-  .exp-site-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
+/* Shared navigation and additions to the original portfolio */
+:root{--muted:#aaa195;--panel:var(--ink-mid);scroll-padding-top:86px;color-scheme:dark}
+body{overflow-wrap:anywhere}
+a,button{color:var(--accent);text-decoration:none}
+button{background:none;border:0;cursor:pointer;padding:8px;font:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.skip{position:fixed;top:-100px;background:var(--ink);z-index:110}
+.skip:focus{top:0}
+nav{background:rgba(12,10,8,.96)}
+.nav-right,.lang-switcher,.actions,.controls{display:flex;align-items:center;gap:2rem}
+.lang-switcher,#menu,.actions,.study aside,.footer-back{font:500 .72rem/1.5 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.lang-switcher{gap:0;border:1px solid var(--rule);color:var(--muted)}
+.lang-btn{color:var(--muted)}
+.lang-btn.active,.lang-btn:hover,em{color:var(--accent)}
+#menu{display:none}
+.hero-img-col img{position:absolute;inset:0}
+.hero-text-col{padding-top:6rem;padding-bottom:5rem}
+.hero-cta-group,.actions{flex-wrap:wrap}
+.hero-cta-group a{font:500 .7rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.hero-cta-group .btn-primary,.hero-cta-group .btn-ghost{padding:.85rem 1.25rem}
+.hero-img-label{color:var(--cream)}
+.hero-desc span{display:block;margin-top:.65rem}
+.marquee-track .dot{padding:0}
+.marquee-strip:hover .marquee-track{animation-play-state:paused}
+#about{display:grid;grid-template-columns:1fr 2fr;gap:4rem;padding:7rem 4rem;border-bottom:1px solid var(--rule)}
+#about p,.flag p,.study p,.exp-item>div:nth-child(2) p{font-size:.94rem;line-height:1.8;color:#b9b2a8;margin-bottom:1rem;max-width:72ch}
+.exp-item>div:nth-child(2) p{font-size:.86rem}
+#about h3,.study h3,#projects>h3{margin-bottom:1rem}
 
-  /* Featured Project Item */
-  .project-item-featured {
-    background: linear-gradient(90deg, rgba(200,169,110,0.08) 0%, rgba(200,169,110,0.01) 100%);
-    border-left: 3px solid var(--accent);
-    padding-left: 1.25rem !important;
-    cursor: pointer;
-  }
-  .project-item-featured:hover {
-    background: linear-gradient(90deg, rgba(200,169,110,0.14) 0%, rgba(200,169,110,0.03) 100%);
-    padding-left: 1.75rem !important;
-  }
-  .project-flagship-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.58rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(200,169,110,0.45);
-    background: rgba(200,169,110,0.1);
-    padding: 0.2rem 0.6rem;
-    margin-bottom: 0.5rem;
-    width: fit-content;
-  }
-  .ptag-gold {
-    border-color: var(--accent) !important;
-    color: var(--accent) !important;
-    background: rgba(200,169,110,0.08);
-  }
-  .project-action-row {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-top: 0.65rem;
-  }
-  .project-cs-action-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: transparent;
-    border: none;
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px dashed var(--accent);
-    padding: 0 0 2px 0;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .project-item-featured:hover .project-cs-action-btn {
-    border-bottom-style: solid;
-    gap: 0.6rem;
-  }
-  .project-live-link {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-  .project-live-link:hover {
-    color: var(--accent);
-  }
+.eyebrow,small{display:block;color:var(--accent);font:400 .68rem/1.6 var(--font-mono);text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem}
+h2,.flag h1,.flag h3{font-size:clamp(2rem,4vw,3.2rem);font-weight:700;letter-spacing:-.035em;line-height:1.15;margin-bottom:1.5rem}
+.flag{border-block:1px solid var(--rule);padding:3rem 0;margin:2rem 0 4rem}
+.flag h3,.flag h1{max-width:29ch}
+.actions{margin-top:1.5rem}
+.intro,.study{width:min(90%,1150px);margin:auto}
+.intro{padding-top:8rem}
+.study,.grid,.gallery{display:grid;gap:3rem}
+.study section{border-bottom:1px solid var(--rule)}
+.study,.flag,dialog{line-height:1.65}
 
-  /* Case Study Modal Styles */
-  .cs-modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(8, 7, 5, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    z-index: 9000;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 2.5rem 1.5rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-    overflow-y: auto;
-  }
-  .cs-modal-backdrop.active {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .cs-modal-window {
-    background: #110F0C;
-    border: 1px solid rgba(200,169,110,0.35);
-    width: 100%;
-    max-width: 1100px;
-    position: relative;
-    box-shadow: 0 35px 100px rgba(0,0,0,0.95), 0 0 60px rgba(200,169,110,0.08);
-    transform: translateY(24px) scale(0.98);
-    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    margin: auto;
-    color: var(--cream);
-  }
-  .cs-modal-backdrop.active .cs-modal-window {
-    transform: translateY(0) scale(1);
-  }
-  .cs-modal-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(17, 15, 12, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
-    padding: 1.1rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .cs-topbar-tag {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .cs-topbar-tag .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ADE80;
-    box-shadow: 0 0 8px #4ADE80;
-    display: inline-block;
-  }
-  .cs-modal-close {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .cs-modal-close:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .cs-modal-body {
-    padding: 3rem 2.5rem 4rem;
-  }
-  .cs-hero-eyebrow {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 1rem;
-  }
-  .cs-modal-title {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: clamp(2.2rem, 4vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.12;
-    color: var(--off-white);
-    margin-bottom: 1rem;
-  }
-  .cs-modal-title em {
-    font-style: italic;
-    color: var(--accent);
-  }
-  .cs-modal-lead {
-    font-size: 0.95rem;
-    line-height: 1.85;
-    color: rgba(240,235,224,0.75);
-    max-width: 52rem;
-    margin-bottom: 2rem;
-  }
-  .cs-meta-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2rem;
-    padding: 1.25rem 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 3rem;
-  }
-  .cs-meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-  }
-  .cs-meta-k {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .cs-meta-v {
-    font-size: 0.82rem;
-    color: var(--cream);
-    font-weight: 400;
-  }
-  .cs-metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--rule);
-    margin-bottom: 3.5rem;
-    border: 1px solid var(--rule);
-  }
-  .cs-metric-box {
-    background: #110F0C;
-    padding: 1.5rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-  .cs-metric-num {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.9rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .cs-metric-label {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .cs-metric-sub {
-    font-size: 0.75rem;
-    color: rgba(240,235,224,0.6);
-    line-height: 1.45;
-  }
-  .cs-nav-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.45rem;
-    margin-bottom: 2.5rem;
-    position: sticky;
-    top: 4.2rem;
-    z-index: 15;
-    background: rgba(17, 15, 12, 0.94);
-    backdrop-filter: blur(8px);
-    padding: 0.75rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  .cs-tab-btn {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.4rem 0.8rem;
-    cursor: pointer;
-    transition: all 0.25s;
-  }
-  .cs-tab-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .cs-tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .cs-section-heading {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 3.5rem 0 1.75rem;
-  }
-  .cs-section-heading h3 {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.65rem;
-    font-weight: 400;
-    color: var(--off-white);
-  }
-  .cs-section-heading::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
-  }
-  .cs-tech-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 3.5rem;
-    border: 1px solid var(--rule);
-  }
-  .cs-tech-table th {
-    background: rgba(200,169,110,0.08);
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    text-align: left;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--rule);
-  }
-  .cs-tech-table td {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.82rem;
-    line-height: 1.6;
-    color: rgba(240,235,224,0.8);
-    vertical-align: top;
-  }
-  .cs-tech-table tr:hover td {
-    background: rgba(200,169,110,0.03);
-  }
-  .cs-tech-badge {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.68rem;
-    color: var(--cream);
-    font-weight: 500;
-  }
-  .cs-module-card {
-    background: rgba(255,255,255,0.02);
-    border: 1px solid var(--rule);
-    padding: 2.25rem;
-    margin-bottom: 2rem;
-    position: relative;
-    transition: border-color 0.3s;
-  }
-  .cs-module-card:hover {
-    border-color: rgba(200,169,110,0.5);
-  }
-  .cs-module-card.flagship {
-    background: linear-gradient(135deg, rgba(200,169,110,0.08) 0%, rgba(255,255,255,0.01) 100%);
-    border-color: rgba(200,169,110,0.5);
-  }
-  .cs-module-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1.5rem;
-    margin-bottom: 1.25rem;
-    flex-wrap: wrap;
-  }
-  .cs-module-num {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 0.4rem;
-  }
-  .cs-module-title {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 1.45rem;
-    font-weight: 400;
-    color: var(--off-white);
-  }
-  .cs-module-pill {
-    font-family: 'JetBrains Mono', 'DM Mono', monospace;
-    font-size: 0.6rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid rgba(200,169,110,0.4);
-    background: rgba(200,169,110,0.06);
-    padding: 0.25rem 0.65rem;
-  }
-  .cs-module-intro {
-    font-size: 0.88rem;
-    line-height: 1.75;
-    color: rgba(240,235,224,0.75);
-    margin-bottom: 1.5rem;
-  }
-  .cs-subfeatures {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-  }
-  .cs-subfeat-item {
-    background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(200,169,110,0.15);
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  .cs-subfeat-title {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 0.88rem;
-    font-weight: 500;
-    color: var(--cream);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .cs-subfeat-title::before {
-    content: '◆';
-    color: var(--accent);
-    font-size: 0.6rem;
-  }
-  .cs-subfeat-desc {
-    font-size: 0.78rem;
-    line-height: 1.65;
-    color: rgba(240,235,224,0.65);
-  }
-  .cs-modal-footer {
-    border-top: 1px solid var(--rule);
-    padding-top: 2.5rem;
-    margin-top: 3.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.5rem;
-  }
+.study{grid-template-columns:190px minmax(0,1fr)}
+aside{position:sticky;top:104px;align-self:start;display:grid;gap:12px}
+.study section{padding:56px 0}
+.study h3,#about h3{margin-top:36px}
+.grid,.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0}
+.grid>*{background:var(--panel);padding:18px;list-style-position:inside}
+.grid b,.grid strong,.grid span{display:block}
+.grid strong,.warning,li::marker{color:var(--accent)}
+.grid strong{font-size:1.45rem}
+.map{text-align:center}
+.map>strong{display:block;margin:auto;width:max-content;color:var(--accent)}
+.map>strong:before,.map>strong:after{content:'';display:block;height:22px;background:var(--accent);width:1px;margin:auto}
+.map .grid:first-child{border-bottom:1px solid var(--accent)}
+.map .grid:last-child{border-top:1px solid var(--accent);margin-bottom:22px}
+summary{cursor:pointer;font-size:1.24rem;font-weight:700;line-height:1.5}
+summary small{display:inline;margin:0 10px}
+details[open] summary{margin-bottom:18px}
+.gallery{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;min-height:128px}
+.gallery>*{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #706452;text-align:center;padding:14px;min-height:128px;background:var(--ink)}
+.gallery small{margin:6px 0 0;font-size:.69rem}
+.gallery img{width:100%;aspect-ratio:16/9;object-fit:contain}
+dialog{background:var(--ink);color:var(--cream);border:none;max-width:none;max-height:none;width:100%;height:100%;margin:0}
+body:has(dialog[open]){overflow:hidden}
+.controls{justify-content:center;gap:5px;flex-wrap:wrap}
+.stage{height:74dvh;overflow:auto}
+.stage img{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+.stage .zoom{width:200%;height:auto;cursor:zoom-out}
+dialog p{margin:10px auto;text-align:center}
 
-  @media (max-width: 768px) {
-    .cs-modal-backdrop { padding: 0.75rem 0.5rem; }
-    .cs-modal-topbar { padding: 0.8rem 1.2rem; }
-    .cs-modal-body { padding: 1.8rem 1.2rem; }
-    .cs-metrics-grid { grid-template-columns: 1fr 1fr; }
-    .cs-subfeatures { grid-template-columns: 1fr; }
-    .cs-tech-table th, .cs-tech-table td { padding: 0.75rem 0.6rem; font-size: 0.75rem; }
-    .cs-modal-footer { flex-direction: column; align-items: flex-start; }
-    .project-item-featured { padding-left: 0.75rem !important; }
-  }
+dialog{padding:1.5rem}
+.controls{margin-bottom:1rem}
+footer{font:400 .7rem var(--font-mono);color:var(--muted)}
+@media(max-width:1100px){
+  #experience,#skills,#about{grid-template-columns:1fr;gap:2rem}
+  .scroll-hint{display:none}
+}
+@media(max-width:960px){
+  #menu{display:block}
+  .nav-links{display:none;position:absolute;inset:100% 0 auto;background:var(--ink-mid);padding:24px 6%;gap:1.3rem}
+  #menu[aria-expanded=true]+ul{display:grid}
+  .study{grid-template-columns:1fr}
+  aside{position:static;display:flex;flex-wrap:wrap}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav-right{gap:1rem}
+}
+@media(max-width:768px){
+  #about{padding:3rem 1rem}
+  .hero-text-col{padding:1.25rem 1.25rem 3.5rem}
+  .grid,.gallery{grid-template-columns:1fr}
+  .actions{gap:1rem}
+  .intro{padding-top:6rem}
+  .skill-card{padding:1.4rem}
+  footer{gap:1rem;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero-eyebrow,h1.hero-name,.hero-title-line,.hero-desc,.hero-cta-group,.scroll-hint{opacity:1}
+}
+
+/* Selected work and project index */
+.filters,.work-links,.work-meta{display:flex;align-items:center;gap:.85rem 1.5rem;flex-wrap:wrap}
+.filters{margin:2rem 0;gap:.5rem}
+.filters button,.work-meta,.work-stack,.work-links,.work-links summary{
+  font:400 .75rem/1.65 var(--font-mono);letter-spacing:.02em
+}
+.filters button{border:1px solid var(--rule);color:var(--muted);padding:.55rem .9rem}
+.filters button:hover{border-color:var(--accent)}
+.filters [aria-pressed=true]{background:var(--accent);color:var(--ink)}
+.featured{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem;margin-bottom:4rem}
+.work{display:flex;flex-direction:column;border-bottom:1px solid var(--rule);padding-bottom:1.5rem}
+.cover{width:100%;height:clamp(150px,15vw,240px);background:radial-gradient(ellipse at center,#272119,#14120f);color:var(--accent)}
+.work-meta{justify-content:space-between;color:var(--accent);margin:1.4rem 0 .75rem;text-transform:uppercase;letter-spacing:.08em}
+.work h3{font-size:clamp(1.35rem,2vw,2rem);line-height:1.3;letter-spacing:-.03em}
+.work h3 span{font-weight:400}
+.work p{color:#c0b9ae;font:400 .94rem/1.75 var(--font-sans);margin:.4rem 0}
+.work .work-role{color:var(--cream);font-size:.86rem;font-weight:600;margin-top:1rem}
+.work-stack,.work .work-stack{font:400 .78rem/1.8 var(--font-mono);color:var(--muted)}
+.work .work-stack{margin:.75rem 0 1.5rem}
+.work-links{margin-top:auto;color:var(--accent)}
+.work-links details{padding:0;border:0}
+.work-links a:hover,.work-links summary:hover{text-decoration:underline;text-underline-offset:4px}
+#projects [hidden]{display:none}
+.skill-card:last-child{grid-column:auto}
+@media(max-width:760px){
+  .featured{grid-template-columns:1fr;gap:2.25rem}
+  .filters button{font-size:.7rem;padding:.45rem .6rem}
+}
