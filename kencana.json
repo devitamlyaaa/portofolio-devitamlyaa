@@ -37,7 +37,7 @@
     "website/overview": {
       "title": "Corporate website",
       "id": "Situs publik dan pengalaman pelanggan",
-      "approved": false
+      "approved": true
     },
     "website/workflow": {
       "title": "Public website & customer experience · Workflow",
@@ -67,7 +67,7 @@
     "crm/overview": {
       "title": "CRM & telemarketing",
       "id": "CRM dan telemarketing",
-      "approved": false
+      "approved": true
     },
     "crm/workflow": {
       "title": "CRM & telemarketing · Workflow",
@@ -77,7 +77,7 @@
     "budget/overview": {
       "title": "Marketing budgets",
       "id": "Anggaran pemasaran",
-      "approved": false
+      "approved": true
     },
     "budget/workflow": {
       "title": "Marketing budgets · Workflow",
@@ -87,7 +87,7 @@
     "social/overview": {
       "title": "Social media & digital marketing",
       "id": "Media sosial dan pemasaran digital",
-      "approved": false
+      "approved": true
     },
     "social/workflow": {
       "title": "Social media & digital marketing · Workflow",
@@ -107,7 +107,7 @@
     "event/overview": {
       "title": "Event management",
       "id": "Manajemen acara",
-      "approved": false
+      "approved": true
     },
     "event/workflow": {
       "title": "Event management · Workflow",
@@ -117,7 +117,7 @@
     "admin/overview": {
       "title": "Admin dashboard",
       "id": "Administrasi sistem",
-      "approved": false
+      "approved": true
     },
     "admin/workflow": {
       "title": "System administration · Workflow",
@@ -167,7 +167,7 @@
     "evidence/dashboard": {
       "title": "Sanitized dashboard",
       "id": "Dasbor tersensor",
-      "approved": false
+      "approved": true
     },
     "documentation/technical": {
       "title": "Technical notes",

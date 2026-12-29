@@ -4,7 +4,7 @@ const origin = new URL(process.env.SITE_URL || process.env.URL || 'https://porto
 const out = 'dist/';
 const pages = ['', 'projects/kencana/'];
 fs.mkdirSync(out + pages[1], {recursive:true});
-for (const file of ['css/style.css','js/script.js','js/gallery.js','assets/images/foto_1.jpg','assets/files/Devita-Melya-Sari-Resume.pdf']) {
+for (const file of ['css/style.css','js/script.js','js/gallery.js','js/contributions.js','kencana-contributions.json','assets/images/foto_1.jpg','assets/images/projects/uhs/overview.webp','assets/files/Devita-Melya-Sari-Resume.pdf']) {
   fs.cpSync(file,out+file);
 }
 for(const path of pages){
